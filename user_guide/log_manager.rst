@@ -28,11 +28,7 @@ In this section we will manage all crawl logs of the system.
 
    - **Status** - Select status of log to filter[Success / Fail]
 
-   - **Report Type** - You can select different reports types
-
-      - **Keyword** - Select to get keyword logs only
-      
-      - **Other** - Select to get other logs excluding keywords
+   - **Report Type** - Filter to one log source: **backlink**, **backlink_detail**, **other**, **review**, **saturation** or **usage_data**
 
    - **Search Engine** - Select particular search engine to filter the logs
    
@@ -55,10 +51,18 @@ In this section we will manage all crawl logs of the system.
    `Note:` Also **daily cron job** will **delete all logs before 3 months**. 
    
    
-3) **Click on 'Id'** in logs reports will show more detailed report of a crawl log
+3) **Click on 'Id'** in logs reports will show more detailed report of a crawl log, with details like cookie, Referer, Post Fields, User agent etc
 
-   .. image:: ../_static/sp_crawl_log2.png
-	
-   It will show details like cookie, Referer, Post Fields, User agent etc
-   
-   
+
+~~~~~~~~~~~~~~~~
+Mail Log Manager
+~~~~~~~~~~~~~~~~
+
+Tracks every email Seo Panel has sent - report emails, alerts, password resets and more - along with whether it succeeded.
+
+1) Go to **Admin Panel => Logs Manager => Mail Log Manager**
+
+   .. image:: ../_static/sp_mail_log1.png
+
+   - Filter by **Search** (recipient/subject), **Period** and **Status**
+   - Same **Delete** / **Clear All Logs** actions as Crawl Log Manager, and the same 3-month automatic cleanup
