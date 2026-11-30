@@ -105,6 +105,14 @@ Manual Installation Steps
 
    .. image:: _static/sp_install3.png
 
+   Right under **Admin Email** is a **Receive monthly newsletters**
+   checkbox, checked by default. Leave it checked to be added to the SEO
+   Panel newsletter list - this also includes your admin email in the
+   one-time, anonymous install ping SEO Panel sends on setup (used only
+   to track install counts). Uncheck it to skip the newsletter and leave
+   your email out of that ping entirely; nothing else about the
+   installation is affected either way.
+
 7. **Secure the Config File**
 
    After installation completes, lock down the config file:
