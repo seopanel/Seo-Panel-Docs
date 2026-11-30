@@ -268,7 +268,7 @@ New in Seo Panel 7.0.0. The hosted **Seo Panel API** (spAPI) is a free, optional
 
    .. image:: ../_static/sp_settings_seopanel_api.png
 
-   - **API Key** - Issued automatically once you register. **Verify connection**, **Reset API Token** and **Upgrade Token** links sit right next to it
+   - **API Key** - Issued automatically once you register. **Verify connection**, **Reset API Token** and **Upgrade Token** buttons sit right next to it
 
    - **Email** / **Name** - The contact details used for your spAPI registration
 
@@ -276,7 +276,23 @@ New in Seo Panel 7.0.0. The hosted **Seo Panel API** (spAPI) is a free, optional
 
    - **Enable for Search Volume** - Turns on the **Search Volume** column for your tracked keywords, sourced from spAPI instead of (or alongside) DataForSEO
 
-   - **Resetting your API Token** immediately invalidates the old one - update anywhere else it's in use before resetting
+
+.. _resetting-your-free-api-key:
+
+Resetting your free (spAPI) API key
+------------------------------------
+
+If your key stopped working, was exposed, or you'd simply like a new one, you don't need to re-register - a fresh key is one click away:
+
+1) Go to **Admin Panel => System Settings => Seo Panel API Settings** (same page as above)
+
+2) Click the orange **Reset API Token >>** button next to the **API Key** field
+
+3) Confirm the prompt - your **old key stops working immediately**, and the new one appears in the **API Key** field right away. There's no separate confirmation e-mail or waiting period
+
+4) If anything else references the old key directly (a script calling the API outside of Seo Panel, for example), update it with the new key - everything inside Seo Panel itself (SERP Checker, Search Volume) switches over automatically since it always reads the current key from this page
+
+This only resets the key itself - your registration (email, name, enabled features) stays exactly as it was. If you'd like to raise your usage limits instead of just getting a new key, use **Upgrade Token >>** next to it instead.
 
 
 ~~~~~~~~~~~~~~~~~~
