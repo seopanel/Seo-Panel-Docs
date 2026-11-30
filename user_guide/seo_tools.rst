@@ -6,7 +6,7 @@
 
 
 Seo Tools Manager
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 
 ~~~~~~~~~~~~~~
 Seo Tools
@@ -22,7 +22,9 @@ From this section we can manage seo tool's system properties.
 2) Click on following options to set seo tool's system properties.
 
 
-   - **User Access** - 'Yes' to give access to a user | 'No' to prevent access of user to seo tool 
+   - **Priority** - Controls the order tools appear in the Seo Tools left menu (lower number = higher up)
+
+   - **User Access** - 'Yes' to give access to a user | 'No' to prevent access of user to seo tool
    
    - **Reports** - 'Active' to generate reports for a tool | 'Inactive' to disable report generation for a tool 
 
