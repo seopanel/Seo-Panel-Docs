@@ -55,13 +55,17 @@ Using this feature we can add new user type with custom privileges.
 
    - **Description** - Enter description of the user type
 
-   - **Keywords Count** - Maximum number of keywords can be created by user
+   - **Keywords Count** / **Websites Count** / **Social Media Link Count** / **Review Link Count** / **Search Engine Count** / **Directory Submission Limit** / **Daily Directory Submission Limit** / **Site Auditor Maximum Page Limit** - Per-feature usage caps for this user type. Enter ``-1`` on any of these for no limit
 
-   - **Websites Count** - Maximum number of websites can be created by user
+   - **Enable Email Activation** - Require new users of this type to confirm their email before they can log in
 
    - **Status** - Status of the user type
-   
-      
+
+   - **Plugin Access Settings** - Yes/No access toggle for each plugin currently installed on this server (varies by install - only plugins actually present are listed)
+
+   - **SEO Tools Access Settings** - Yes/No access toggle for each Seo Tools module (Keyword Position Checker, Site Auditor, Rank Checker, Backlinks Checker, Directory Submission, Search Engine Saturation, PageSpeed Insights, Webmaster Tools, Social Media Checker, Website Analytics, Review Manager, AI Visibility, and more)
+
+
 You can also **edit, activate, deactivate and delete** user type using options available in the **User Type Manager** page.
 
 Also we can **integrate payment plugin** with **user type manager** of seo panel to do **subscription business**.
