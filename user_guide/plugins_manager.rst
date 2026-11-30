@@ -6,7 +6,7 @@
 
 
 Seo Plugins Manager
-~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
 
 ~~~~~~~~~~~~~~
 Seo Plugins
@@ -17,7 +17,7 @@ From this section we can manage seo panel plugins
 
 1) Go to **Admin Panel => Seo Plugins Manager => Seo Plugins Manager**
 
-	Refer `plugin installation` instruction here =>  `plugin-installation-steps <http://docs.seopanel.in/installation.html#plugin-installation-steps>`_
+	Refer :ref:`plugin installation instructions <plugin-installation-steps>`
 	
    .. image:: ../_static/sp_plugin_manager1.png   
 	
@@ -33,13 +33,13 @@ From this section we can manage seo panel plugins
    
    - **Action** - To manage the seo panel plugin
    
-   		- **Edit** - To change the name of the plugin
-   		
+   		- **Edit** - To change the plugin's name or its **Priority** (controls the order plugins run in when more than one hooks the same point)
+
    		.. image:: ../_static/sp_plugin_manager3.png
    		
 		- **Upgrade** - To upgrade the plugin to new version
 		
-			Refer `plugin upgrade` instruction here =>  `plugin-upgrade-steps <http://docs.seopanel.in/installation.html#plugin-upgrade-steps>`_
+			Refer :ref:`plugin upgrade instructions <plugin-upgrade-steps>`
 		
 		- **Re-install** - To re install the plugin again to fix any issues occured
 		

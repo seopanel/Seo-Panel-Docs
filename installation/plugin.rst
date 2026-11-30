@@ -43,6 +43,8 @@ Plugin Installation Process
 Plugins must be installed manually by uploading files to the server via FTP/SSH.
 
 
+.. _plugin-installation-steps:
+
 Manual Plugin Installation Steps
 ---------------------------------
 
@@ -146,6 +148,8 @@ Plugin Upgrade Process
 
 Plugins must be upgraded manually by replacing plugin files on the server.
 
+
+.. _plugin-upgrade-steps:
 
 Manual Plugin Upgrade Steps
 ----------------------------
