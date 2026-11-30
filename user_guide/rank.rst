@@ -1,17 +1,19 @@
-.. title:: SEO Panel Rank Checker | Alexa, Moz & SERP Reports
+.. title:: SEO Panel Rank Checker | Moz Domain & Page Authority Reports
 
 .. meta::
-   :description: Guide for seo panel Rank Checker for a website with alexa rank checker, moz rank checker, website rank checker  
+   :description: Guide for seo panel Rank Checker for a website with Moz Domain Authority, Page Authority and Spam Score
 
 
 Rank Checker
 ~~~~~~~~~~~~~~
 
-~~~~~~~~~~~~~~
-Quick Rank Checker
-~~~~~~~~~~~~~~
+Rank Checker reports a website's Moz authority metrics - **Domain Authority**, **Page Authority** and **Spam Score** (Alexa Rank is gone - Amazon retired the Alexa service in 2022 and Seo Panel no longer queries it). Needs a Moz API token configured first - see **Admin Panel => System Settings => MOZ Settings**.
 
-This feature used to find the **rank of a website** by **with out storing any data** in database. 
+~~~~~~~~~~~~~~~~~~~
+Quick Rank Checker
+~~~~~~~~~~~~~~~~~~~
+
+This feature used to find the **rank of a website** by **with out storing any data** in database.
 
 
 1) Go to **Seo Tools => Rank Checker => Quick Rank Checker**
@@ -20,10 +22,10 @@ This feature used to find the **rank of a website** by **with out storing any da
 
    .. image:: ../_static/sp_rank_quick_checker.png
 
-   - **Website** - Add website links one per line needs to be checked
-   
-3) **Click on 'Proceed'** will show the 'Alexa' and 'MOZ' rank    
-   
+   - **Website** - Add website links one per line needs to be checked (up to 10 in demo mode)
+
+3) **Click on 'Proceed'** to check Domain Authority, Page Authority and Spam Score for each
+
 
 ~~~~~~~~~~~~~~
 Rank Reports
@@ -37,12 +39,12 @@ This section will show the rank reports of websites
 
    .. image:: ../_static/sp_rank_report.png
 
-  Currently it will show the 'Alex' and 'MOZ' rank with difference in ranks
+  Shows Spam Score, Domain Authority and Page Authority for each saved check in the chosen period
   
   
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 Generate Rank Reports
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 
 This section used to generate rank reports of websites. We **did not recommend to use** this feature. 
 **Use cron job** for report generation
