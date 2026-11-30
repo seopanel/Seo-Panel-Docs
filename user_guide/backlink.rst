@@ -39,7 +39,7 @@ This section will show the backlink reports of websites
 
   Shows saved Moz backlink counts (external pages to this page, and to the root domain) over the chosen period, with change indicators versus the previous entry.
 
-New in Seo Panel 7.0.0: when **Enable DataForSEO for Backlink Checker** is turned on under **Settings => DataForSEO Settings** (see :doc:`settings`), rows measured via DataForSEO instead show total backlinks and referring domains (not quite the same page-count metric Moz used) plus an extra **Broken Backlinks** count - a dead-link check Moz doesn't provide. Rows already measured via Moz are unaffected either way.
+New in Seo Panel 7.0.0: when **Enable DataForSEO for Backlink Checker** is turned on under **Settings => DataForSEO Settings** (see :doc:`dataforseo_settings`), rows measured via DataForSEO instead show total backlinks and referring domains (not quite the same page-count metric Moz used) plus an extra **Broken Backlinks** count - a dead-link check Moz doesn't provide. Rows already measured via Moz are unaffected either way.
 
    .. image:: ../_static/sp_backlink_report_broken.png
 

@@ -52,7 +52,7 @@ Meta Tag Generator
    - **Social Sharing (Open Graph / Twitter Card)** – **Share Title**/**Share Description** (blank reuses the Website Title/Description above), **Share Image URL** (1200x630px or larger recommended) and **Canonical Share URL**, plus a **Twitter Card Type** (Summary or Summary with Large Image)
    - Click **Proceed** to save
 
-If `Local AI is set up <../user_guide/settings.html#local-ai-settings>`_ (**Admin Panel => System Settings => Local AI Settings**), a **Suggest Title & Description with AI** button appears above the form - it drafts both fields from your on-premise Ollama instance (nothing sent to a third party). Review and edit the draft before saving; it only fills the Website Title/Description fields and doesn't touch anything else on the form.
+If `Local AI is set up <../user_guide/local_ai_settings.html>`_ (**Admin Panel => System Settings => Local AI Settings**), a **Suggest Title & Description with AI** button appears above the form - it drafts both fields from your on-premise Ollama instance (nothing sent to a third party). Review and edit the draft before saving; it only fills the Website Title/Description fields and doesn't touch anything else on the form.
 
 ~~~~~~~~~~~~~~~~~~~~~~
 SERP & Social Preview

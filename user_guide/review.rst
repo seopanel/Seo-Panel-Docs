@@ -7,7 +7,7 @@
 Review Manager
 ~~~~~~~~~~~~~~~
 
-Tracks review count and star rating for your business profiles over time - **Google My Business**, **Yelp**, **Trustpilot** and **TripAdvisor**. For Google, Trustpilot and TripAdvisor this runs through the **DataForSEO** API as an **async** job: a task is posted on one cron run and its results are fetched on the next, rather than scraping live and risking a timeout. Yelp has no such API and falls back to scraping its page directly. Needs DataForSEO configured under **Settings => DataForSEO Settings** (see :doc:`settings`) for the three DataForSEO-backed platforms - **Enable for Review Checker** specifically.
+Tracks review count and star rating for your business profiles over time - **Google My Business**, **Yelp**, **Trustpilot** and **TripAdvisor**. For Google, Trustpilot and TripAdvisor this runs through the **DataForSEO** API as an **async** job: a task is posted on one cron run and its results are fetched on the next, rather than scraping live and risking a timeout. Yelp has no such API and falls back to scraping its page directly. Needs DataForSEO configured under **Settings => DataForSEO Settings** (see :doc:`dataforseo_settings`) for the three DataForSEO-backed platforms - **Enable for Review Checker** specifically.
 
 ~~~~~~~~~~~~~~~
 Report Summary
@@ -73,7 +73,7 @@ For one chosen link, a day-by-day history table of review count and rating over 
    .. image:: ../_static/sp_review_detailed_reports.png
 
    - Reads from already-saved history from the daily scheduled check - it doesn't check the platform live
-   - Includes an optional AI summary of the trend, when **Local AI** is configured under **Settings => Local AI Settings** (see :doc:`settings`)
+   - Includes an optional AI summary of the trend, when **Local AI** is configured under **Settings => Local AI Settings** (see :doc:`local_ai_settings`)
 
 
 ~~~~~~~~~~~~~~~~~~

@@ -7,7 +7,7 @@
 PageSpeed Insights
 ~~~~~~~~~~~~~~~~~~~
 
-Tracks a website's Google PageSpeed score for both desktop and mobile over time. Generating or scheduling a check needs a **Google API Key** configured under **Admin Panel => System Settings => Google Settings** (see :doc:`settings`).
+Tracks a website's Google PageSpeed score for both desktop and mobile over time. Generating or scheduling a check needs a **Google API Key** configured under **Admin Panel => System Settings => Google Settings** (see :doc:`google_settings`).
 
 ~~~~~~~~~~~~~~~~~~
 PageSpeed Reports

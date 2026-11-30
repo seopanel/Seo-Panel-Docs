@@ -39,7 +39,7 @@ This section will show the saturation reports of websites
 
   Shows the Google and Bing indexed-page count for each saved check in the chosen period, with the change versus the previous entry in parentheses
 
-New in Seo Panel 7.0.0: when **Enable DataForSEO for Backlink and Saturation Checker** is turned on under **Settings => DataForSEO Settings** (see :doc:`settings`), saturation counts are pulled from DataForSEO's indexed-page data instead of scraping the search engine's results page directly - same report, same columns, just a steadier data source.
+New in Seo Panel 7.0.0: when **Enable DataForSEO for Backlink and Saturation Checker** is turned on under **Settings => DataForSEO Settings** (see :doc:`dataforseo_settings`), saturation counts are pulled from DataForSEO's indexed-page data instead of scraping the search engine's results page directly - same report, same columns, just a steadier data source.
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

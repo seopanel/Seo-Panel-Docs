@@ -39,6 +39,13 @@ This guide explains, how user setup seo panel according to their requirement.
    user_guide/mcp_access
    user_guide/scheduler_health
    user_guide/settings
+   user_guide/moz_settings
+   user_guide/google_settings
+   user_guide/dataforseo_settings
+   user_guide/seopanel_api_settings
+   user_guide/local_ai_settings
+   user_guide/mail_settings
+   user_guide/audit_log
    user_guide/keyword
    user_guide/report
    user_guide/site_auditor

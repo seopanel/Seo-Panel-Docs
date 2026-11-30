@@ -71,7 +71,7 @@ For one chosen link, a day-by-day history table of followers/likes over a date r
    .. image:: ../_static/sp_social_detailed_reports.png
 
    - Reads from already-saved history from the daily scheduled scrape - it doesn't check the platform live
-   - Includes an optional AI summary of the trend, when **Local AI** is configured under **Settings => Local AI Settings** (see :doc:`settings`)
+   - Includes an optional AI summary of the trend, when **Local AI** is configured under **Settings => Local AI Settings** (see :doc:`local_ai_settings`)
 
 
 ~~~~~~~~~~~~~~~~~~
