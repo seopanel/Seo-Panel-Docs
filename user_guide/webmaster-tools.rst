@@ -1,7 +1,7 @@
-.. title:: SEO Panel Webmaster Tools | Google Integration & Reports
+.. title:: Google Search Console Integration | Webmaster Tools Reports
 
 .. meta::
-   :description: Guide for Seo panel google webmaster tools integration and reports generation. Website clicks and impressions are stored and displyed in reports.
+   :description: Connect Google Search Console to Seo Panel and track website clicks, impressions, and search performance in scheduled Webmaster Tools reports.
 
 
 Webmaster Tools

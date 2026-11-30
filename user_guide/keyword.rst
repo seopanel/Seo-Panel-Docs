@@ -1,7 +1,7 @@
-.. title:: SEO Panel Keyword Checker | SERP Tracker & Position Reports
+.. title:: Keyword Rank Tracker | Bulk Import & Target URL Position Tracking
 
 .. meta::
-   :description: Guide for seo panel Keyword position checker, SERP Tracker, Import keywords,  Keyword Management in google, yahoo, bing etc 
+   :description: Track keyword rankings across Google, Yahoo and Bing, bulk-import keywords from a CSV, and tie each keyword to a Target URL for on-page scoring with Seo Panel's Keyword Manager.
 
 
 Keyword Management

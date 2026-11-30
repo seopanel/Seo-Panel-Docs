@@ -1,7 +1,7 @@
-.. title:: SEO Panel Rank Checker | Moz Domain & Page Authority Reports
+.. title:: Moz Domain Authority & Page Authority Checker | Rank Checker
 
 .. meta::
-   :description: Guide for seo panel Rank Checker for a website with Moz Domain Authority, Page Authority and Spam Score
+   :description: Check a website's Moz Domain Authority, Page Authority and Spam Score instantly with a free Quick Rank Checker, or schedule bulk checks and reports with Seo Panel's Rank Checker.
 
 
 Rank Checker

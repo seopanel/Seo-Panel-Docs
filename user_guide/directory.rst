@@ -1,7 +1,7 @@
-.. title:: SEO Panel Directory Submission | Automatic & Featured Submissions
+.. title:: Bulk Directory Submission Tool | Automatic Submission & Status Checker
 
 .. meta::
-   :description: Guide for seo panel Directory Submission Tool, Automatic directory submission and Featured Submissions. 
+   :description: Automatically submit your website to hundreds of web directories in bulk, track featured and skipped submissions, and monitor directory Domain/Page Authority with Seo Panel's Directory Submission tool.
 
 
 Directory Submission

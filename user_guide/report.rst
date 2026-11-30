@@ -1,7 +1,7 @@
-.. title:: SEO Panel Reports | Keyword Reports & Cron Job Setup
+.. title:: Scheduled SEO Reports | Slack/Discord Alerts & White-Label Client Reports
 
 .. meta::
-   :description: Guide for seo panel Reports Management, Keyword and website seo reports generation, website rank reports  
+   :description: Schedule automated keyword and website SEO reports, get instant Slack/Discord webhook alerts on rank changes and critical issues, and set up a cron job with Seo Panel's Reports Manager.
 
 
 Reports Management

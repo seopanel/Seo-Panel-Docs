@@ -1,7 +1,7 @@
-.. title:: SEO Panel Site Auditor | Audit Reports & Sitemap Generator
+.. title:: Site Auditor | Core Web Vitals, AI Readiness Score & Technical SEO Audit
 
 .. meta::
-   :description: Guide for seo panel Site Auditor, Generate Auditor Reports, Sitemap Generator, external link checker, website auditor checker 
+   :description: Run a full technical SEO audit - Core Web Vitals (LCP, CLS, INP) for desktop and mobile, an AI Readiness score, on-page issues, broken links, an internal link graph, and an XML sitemap generator - with Seo Panel's Site Auditor.
 
 
 

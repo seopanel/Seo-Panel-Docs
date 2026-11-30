@@ -1,7 +1,7 @@
-.. title:: SEO Panel User Management | Add & Manage Users
+.. title:: White-Label SEO Reseller Access Control | User & User Type Manager
 
 .. meta::
-   :description: Guide for Seo panel User Management to manage seo panel users. User type management also possible with seo panel.
+   :description: Create client users with per-feature usage limits and per-tool access, for white-label SEO reseller and subscription businesses, with Seo Panel's User and User Type Manager.
    
 
 User Management

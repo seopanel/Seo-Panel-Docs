@@ -1,7 +1,7 @@
-.. title:: SEO Panel Website Manager | Add & Manage Websites
+.. title:: Website Manager | Google Analytics Linking & White-Label Client Report Links
 
 .. meta::
-   :description: Guide for Seo panel website Manager to add, edit, import, delete, activate websites of seo panel.
+   :description: Add and manage every website tracked in Seo Panel, link a Google Analytics property, generate a branded no-login Client Report Link, and bulk-import websites via CSV.
 
 
 Website Management

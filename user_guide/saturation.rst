@@ -1,7 +1,7 @@
-.. title:: SEO Panel Saturation Checker | Search Engine Indexed Pages
+.. title:: Search Engine Saturation Checker | How Many Pages Are Indexed in Google & Bing
 
 .. meta::
-   :description: Guide for seo panel Search Engine Saturation checker, website indexed page checker with saturation reports for Google and Bing
+   :description: Check how many pages of your website are indexed in Google and Bing with a free Quick Saturation Checker, or schedule saturation reports with Seo Panel's Search Engine Saturation Checker.
 
 
 Search Engine Saturation

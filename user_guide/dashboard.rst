@@ -1,7 +1,7 @@
-.. title:: SEO Panel Dashboard | Daily Report Summary & Competitor Analysis
+.. title:: SEO Dashboard | Rankings, Backlinks, AI Visibility & Core Web Vitals Overview
 
 .. meta::
-   :description: Guide for SEO Dashboard of seo panel with daily report summary, competitor analysis and overall summary. 
+   :description: One dashboard for all your SEO data - keyword rankings, backlinks, AI Visibility, Core Web Vitals, and competitor comparisons - with Seo Panel's SEO reporting dashboard.
 
 
 Dashboard

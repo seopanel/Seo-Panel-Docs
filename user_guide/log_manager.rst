@@ -1,7 +1,7 @@
-.. title:: SEO Panel Log Manager | Crawl Log & Proxy Log
+.. title:: Log Manager | Crawl Log, Proxy Log & Mail Log
 
 .. meta::
-   :description: Guide for SEO Panel logs manager, Crawl log manager, Proxy log manager with complete details. 
+   :description: Review every crawl request, proxy check, and sent email in one place with Seo Panel's Crawl Log Manager, Proxy Log Manager, and Mail Log Manager.
 
 
 

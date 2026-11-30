@@ -1,7 +1,7 @@
-.. title:: SEO Panel Proxy Manager | Import & Performance Reports
+.. title:: Proxy Manager | Rotate Proxies for Rank, Backlink & Directory Checks
 
 .. meta::
-   :description: Guide for seo panel Proxy Manager with import proxy, perfomaance reports, check status of proxy and Proxy Settings 
+   :description: Import and rotate proxies to avoid rate limits when checking rankings, backlinks and directory submissions, with performance reports and status checks.
 
 
 

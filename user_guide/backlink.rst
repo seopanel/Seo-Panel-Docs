@@ -1,7 +1,7 @@
-.. title:: SEO Panel Backlink Checker | Daily Reports & Quick Checker
+.. title:: Backlink Checker | Backlink Count, Referring Domains & Broken Link Detection
 
 .. meta::
-   :description: Guide for seo panel backlink checker with quick Backlinks Checker and Backlinks Reports 
+   :description: Check a website's backlink count and referring domains with a free Quick Backlink Checker, track changes over time with scheduled Backlink Reports, and find broken/lost backlinks with a per-link Backlink Details report.
 
 
 Backlinks Checker

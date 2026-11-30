@@ -1,7 +1,7 @@
-.. title:: SEO Panel PageSpeed Insights | Desktop & Mobile Performance
+.. title:: PageSpeed Insights Checker | Core Web Vitals for Desktop & Mobile
 
 .. meta::
-   :description: Guide for seo panel PageSpeed Insights checker for a website with desktop and mobile filter.
+   :description: Check real Google PageSpeed Insights scores and Core Web Vitals (LCP, CLS, INP) for desktop and mobile with Seo Panel's PageSpeed Insights checker.
 
 
 PageSpeed Insights

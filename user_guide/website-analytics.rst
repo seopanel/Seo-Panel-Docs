@@ -1,7 +1,7 @@
-.. title:: SEO Panel Website Analytics | Google Analytics Integration
+.. title:: Google Analytics Integration | Website Analytics Reports
 
 .. meta::
-   :description: Guide for Seo panel google analytics integration and reports generation. Website clicks and sources are stored and displyed in reports.
+   :description: Connect Google Analytics to Seo Panel and track website sessions, traffic sources, and visitor trends in scheduled Website Analytics reports.
 
 
 Website Analytics

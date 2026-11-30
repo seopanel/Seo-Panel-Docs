@@ -1,7 +1,7 @@
-.. title:: SEO Panel Settings Manager | System Configuration Guide
+.. title:: Reset Your Seo Panel API Key | Settings, Mail & System Configuration
 
 .. meta::
-   :description: Guide for seo panel setting manager with email settings, Time zone, company name etc  
+   :description: How to reset your free Seo Panel (spAPI) API key, configure SMTP mail settings and test email delivery, connect Moz/Google/DataForSEO, enable reCAPTCHA, and review the admin audit log.
 
 
 Settings

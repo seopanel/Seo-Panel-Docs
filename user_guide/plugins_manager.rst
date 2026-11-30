@@ -1,7 +1,7 @@
-.. title:: SEO Panel Plugins Manager | Install, Upgrade & Status
+.. title:: Install & Upgrade Seo Panel Plugins | Plugins Manager
 
 .. meta::
-   :description: Guide for seo panel Plugins Manager with installation, upgrade, activate and inactivate.  
+   :description: How to install, upgrade, activate and prioritize Seo Panel plugins from the Plugins Manager.
 
 
 
