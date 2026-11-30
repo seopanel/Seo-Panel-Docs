@@ -30,26 +30,22 @@ Next step is to update system settings according to your environment.
    - **User registration interface** - Enable / Disable users to register in your seo panel 
    
    - **Default Language** - The default language of your seo panel
-   
-   - SMTP Settings
-   
-      - **Enable SMTP** - Enable / Disable smtp settings for sending mail from seo panel
-      
-      - **SMTP Host** - The hostname of smtp server(default value is 'localhost')
-       
-      - **SMTP Username** - SMTP account username 
-      
-      - **SMTP Password** - SMTP account password 
-      
-      - **SMTP Mail Port** - SMTP mail port used(default value is '25')
-       
-       
-   - **Time Zone:** - Your timezone to see reports in your time 
-    
+
+   - **Time Zone** - Your timezone to see reports in your time
+
    - **Company Name** - The name of your company
-    
+
    - **Currency** - Currency used in seo panel transactions
-   
+
+   - **Country** - Your company's country
+
+   - **Use Sample API Data** - Serve canned sample data for paid APIs (Moz, DataForSEO, Google) instead of making real calls - saves API credits while testing or demoing Seo Panel
+
+   - **Enable GDPR/RGPD Cookie Consent Banner** - Show a cookie-consent banner to visitors of your Seo Panel install
+
+   - **Show feature tour to new users** - Whether the guided Setup Tour appears for newly created users
+
+   SMTP mail settings have their own page - see **Admin Panel => System Settings => Mail Settings** below.
 
 ~~~~~~~~~~~~
 MOZ Settings
@@ -67,10 +63,8 @@ Setup MOZ API to get website ranking related informations
 
    .. image:: ../_static/sp_moz_settings.png
 
-   - **Access ID** - The access id of MOZ API
-   
-   - **Secret Key** - The secret key of MOZ API
-   
+   - **API Token** - Your Moz API token (Moz has since moved to single-token auth - there's no separate Access ID/Secret Key pair to enter anymore)
+
    **Click on `Verify connection`** link to verify the API settings are working
    
    
@@ -216,8 +210,20 @@ It requires user authentication to access the api resources.
 	Each user needs to **connect** to their own google account to provide access to their webmaster tools, analytics etc
       
 	.. include:: google_connection.rst
-      
-   
+
+
+
+~~~~~~~~~~~~~~~~~~
+reCAPTCHA Settings
+~~~~~~~~~~~~~~~~~~
+
+Protects the public **Register** and **Forgot Password** forms from bots, using Google reCAPTCHA. Same **Google Settings** page as above.
+
+1) Go to **Admin Panel => System Settings => Google Settings**
+
+   - **Enable reCAPTCHA** - Master switch - turns the check on for both the Register and Forgot Password forms
+   - **reCAPTCHA Site Key** / **reCAPTCHA Secret Key** - From your `Google reCAPTCHA admin console <https://www.google.com/recaptcha/admin>`_
+
 
 ~~~~~~~~~~~~~~~~~~~
 DataForSEO Settings
@@ -329,6 +335,50 @@ Google analytics code used to know the number of visitors accessing your seo pan
    .. image:: ../_static/sp_google_settings.png
 
    - **Google Analytics Tracking Code** - Enter the corresponding code from google analytics for your seo panel.
-   
+
+
+~~~~~~~~~~~~~
+Mail Settings
+~~~~~~~~~~~~~
+
+Configures how Seo Panel sends outgoing mail (report emails, alerts, password resets, new user notifications). Mail works out of the box using PHP's own ``mail()`` function - only set this up if you need to send through a specific SMTP server or SendGrid instead.
+
+1) Go to **Admin Panel => System Settings => Mail Settings**
+
+   .. image:: ../_static/sp_settings_mail.png
+
+   - **Enable SMTP** - Send mail through the SMTP server below instead of PHP's built-in ``mail()``
+   - **SMTP Host** / **SMTP Username** / **SMTP Password** / **SMTP Mail Port** - Your mail server's connection details
+   - **Mail Encryption** - ``None``, ``SSL`` or ``TLS``, as required by your SMTP host
+   - **Enable Sendgrid API** - Send through `SendGrid <https://sendgrid.com/>`_ instead of raw SMTP. Set **SMTP Host** to ``smtp.sendgrid.net`` and **SMTP Password** to your SendGrid API key - this toggle alone doesn't send mail via SendGrid without those two also set
+
+
+~~~~~~~~~~~~~~~~~~~
+Test Email Settings
+~~~~~~~~~~~~~~~~~~~
+
+Sends a one-off test email using whatever's configured above (or the PHP ``mail()`` default), so you can confirm mail delivery actually works before relying on it for reports and alerts.
+
+1) Go to **Admin Panel => System Settings => Test Email Settings**
+
+   .. image:: ../_static/sp_settings_test_email.png
+
+   - **Email** - Where to send the test message
+   - **Debug** - Shows the raw SMTP conversation/error output instead of just success-or-failure - turn this on if the test email doesn't arrive and you need to see why
+
+
+~~~~~~~~~
+Audit Log
+~~~~~~~~~
+
+New in Seo Panel 7.0.0, admin-only. A read-only record of security-relevant admin actions on this install - who did what, when, and (where available) from where. Covers things like settings changes, user creation/deletion, password resets performed by an admin, and two-factor authentication being turned on or off.
+
+1) Go to **Admin Panel => System Settings => Audit Log**
+
+   .. image:: ../_static/sp_settings_auditlog.png
+
+   - **Filter by action** narrows the list to one action type at a time
+   - This page only shows history - it doesn't let you undo or modify a past action
+
 
 Go to google analytics dashboard and verify the code is working.
