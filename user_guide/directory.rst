@@ -11,8 +11,8 @@ Directory Submission
 Directory Submission Tool
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This section will help you to **submit** your **website to internet directories**. That will help you to 
-increase backlinks to your website.
+This section will help you to **submit** your **website to internet directories**. That will help you to
+increase backlinks to your website. This makes real outbound requests to third-party directory sites and may need CAPTCHA solving - submission counts are limited by your account's plan.
 
 1) Go to **Seo Tools => Directory Submission => Automatic Submission**
 
@@ -22,19 +22,17 @@ increase backlinks to your website.
 
    - **Website** - The website needs to be submitted to the directories
 
-   - **Directories with out captcha** - Check this, if you want to submit to directories with out captcha only 
+   - **Directories with out captcha** - Check this, if you want to submit to directories with out captcha only
 
    - **Directories with out Reciprocal Link** - Check this, if you want to submit to directories with out reciprocal link only
 
-   - **Pagerank** - Select to submit to directories with particular pagerank
+   - **Pagerank (legacy)** - Select to submit to directories with a particular PageRank. Google discontinued PageRank in 2016 - this filters directories by their last-known PR value only, it's no longer a live metric
 
-   - **Language** - Select to submit to directories with particular language 
-      
-3) **Click on 'Show Details'**, you will be redirected to folowing page
+   - **Language** - Select to submit to directories with particular language
 
-   .. image:: ../_static/sp_directory_submit2.png
+3) **Click on 'Show Details'**, you will be redirected to a submission-details form
 
-4) Enter details in form according to above screen shot
+4) Enter details in the form
 
    - **Owner Name** - The name of the owner of website 
 
@@ -59,15 +57,13 @@ increase backlinks to your website.
    - **Submit Description(2-5)** - The optional description of the submission entry. If we add it, each submission will take random entry from this description list 
    
       
-5) **Click on 'Proceed'**, you will be redirected to folowing page
+5) **Click on 'Proceed'**, you will be redirected to the per-directory submission queue
 
-   .. image:: ../_static/sp_directory_submit_reciprocal.png
-   
-6) Enter details in form according to above screen shot
+6) For each directory shown, enter or confirm
 
    - **Directory** - Show the directory link where wbesite id submitted
 
-   - **Pagerank** - The pagerank of directory
+   - **Pagerank (legacy)** - The directory's last-known PageRank, before Google discontinued it
 
    - **Category** - The category to which website is submitted. You can change it according to the requirements.
 
@@ -85,13 +81,7 @@ increase backlinks to your website.
       
       - **Submit** - Submit to the current directory shown in the form
    
-7) **Click on 'Submit'**, you will be redirected to following page 
-
-   .. image:: ../_static/sp_directory_submit4.png
-   
-   You can see message like above screen shot.
-   
-   **'Link submitted and awaiting for approval'**
+7) **Click on 'Submit'** - a **'Link submitted and awaiting for approval'** message confirms it went through
    
 ~~~~~~~~~~~~~~~~~~
 Submission Reports
@@ -168,7 +158,7 @@ This section will help you manage directories in your seo panel.
 
    .. image:: ../_static/sp_directory_manager.png
 
-2) Enter required search filters to get the list of directories
+2) Enter required search filters to get the list of directories - **Domain Authority** and **Page Authority** columns are new in Seo Panel 7.0.0 (needs a Moz API token configured, same as Rank Checker); **Pagerank** is Google's discontinued metric, kept for legacy directories only
 
 3) **Click on 'Check Status'** to find the current status of directory. You can also manually change the status of directory by click on the status link 'Active' and 'Inactive'
 
