@@ -66,9 +66,7 @@ You can also **import group of proxy** to seo panel using this feature.
    
   
 
-3) Proceed with the values in the form, you will get following window with the stats of import.
-
-   .. image:: ../_static/sp_proxy_import_result.png
+3) Click **Proceed** - you're taken to the Proxy Manager list with the imported proxies added
 
 
 ~~~~~~~~~~~~~~~~~~
@@ -81,12 +79,12 @@ This section will help you to check status of proxy list added in seo panel
 1) Go to **Admin Panel => Proxy Manager => Check Status**
 
 2) Enter details as following screen shot
-	
-   .. image:: ../_static/sp_proxy_import.png
+
+   .. image:: ../_static/sp_proxy_checkstatus.png
 
    - **Proxy** - Select type of proxy needs to be verified. If not selected it will check all proxy list.
 
-   - **Check Status** - Click on this button will trigger verification of proxy list. It will take some time to complete. You will get summary as above screen shot after execution.
+   - **Check Status** - Click on this button will trigger verification of proxy list. It will take some time to complete.
 
 
 
@@ -111,7 +109,9 @@ Next step is to update proxy settings.
 
    - **Check With Another Proxy When Crawling Failed:** - If one crawling failed with a proxy, this will enable to use another proxy to resume crawling of same request.
 
-   - **Maximum number of proxies used in single execution:** - If above settings is enabled, this will limit number of proxies should be used to check a failed crawl.    
+   - **Maximum number of proxies used in single execution:** - If above settings is enabled, this will limit number of proxies should be used to check a failed crawl.
+
+   - **Enable Proxy for Google API:** - Present in Settings, but as of this writing no Google API call in the codebase actually checks it - toggling it has no effect yet
 
 
 ~~~~~~~~~~~~~~~~~~
@@ -136,9 +136,7 @@ In this section you can see proxy perfomance.
    - **Fail** - The number of failed requests sent using a proxy
    
    If we click on the above number, it will show more detailed reports.
-   
-   .. image:: ../_static/sp_proxy_perfomance_detailed.png
-   
+
    By checking the reports, we can easily find out which proxy is failed more. We can disable it by clicking on the proxy name and edit proxy properties.
        
 
@@ -154,6 +152,6 @@ Cron job is the best method to check status of proxy periodically.
 
    .. code-block:: bash
 
-      0 0,6 * * * php /opt/lampp/htdocs/seopanel/proxycheckercron.php
+      0 0,6 * * * php /var/www/html/sp/proxycheckercron.php
 
    
