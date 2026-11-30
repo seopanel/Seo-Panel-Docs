@@ -28,8 +28,10 @@ Next step is to create keywords under websites
    - **Country** - The country in which keyword search to be done. If you are using **localized search engines like google.de**, no need to select language.
    
    - **Search Engine** - Select the search engines in which keyword needs to checked. **Click on 'Select All'** to select all or use **`CTRL`** key to select multiple entries.
-   
-   
+
+   - **Target URL** - New in Seo Panel 7.0.0, optional. The page on your site that should rank for this keyword. Once Site Auditor has crawled that page, its On-Page Score appears alongside this keyword on :ref:`Keyword Position Summary <keyword-position-summary>`
+
+
 You can also **edit, activate, deactivate and delete** keywords using options available in the **Keyword Manager** page.
 
 ~~~~~~~~~~~~~~~
@@ -56,9 +58,7 @@ You can also **import group of keywords** to seo panel using this feature.
    
    - **Keywords** - Add keywords to be imported to seo panel separated with comma *Eg:* google seo tools,seo tools,seo
 
-3) Proceed with the values in the form, you will get following window with the stats of import.
-
-   .. image:: ../_static/sp_keyword_import2.png
+3) Click **Proceed** - you're taken straight to the **Keyword Manager** list with the new keywords already added
 
 
 ~~~~~~~~~~~~~~~~~~~~~~
