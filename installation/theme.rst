@@ -43,6 +43,8 @@ Theme Installation Process
 Themes must be installed manually by uploading files to the server via FTP/SSH.
 
 
+.. _theme-installation-steps:
+
 Manual Theme Installation Steps
 --------------------------------
 
@@ -173,6 +175,8 @@ Theme Upgrade Process
 
 Themes must be upgraded manually by replacing theme files on the server.
 
+
+.. _theme-upgrade-steps:
 
 Manual Theme Upgrade Steps
 ---------------------------

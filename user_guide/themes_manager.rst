@@ -17,7 +17,7 @@ From this section we can manage seo panel themes
 
 1) Go to **Admin Panel => Themes Manager => Themes Manager**
 
-	Refer `theme installation` instruction here =>  `theme-installation-steps <http://docs.seopanel.in/installation.html#theme-installation-steps>`_
+	Refer :ref:`theme installation instructions <theme-installation-steps>`
 	
    .. image:: ../_static/sp_theme_manager1.png   
 	
@@ -35,6 +35,6 @@ From this section we can manage seo panel themes
    		
 		- **Upgrade** - To upgrade the theme to new version
 		
-			Refer `theme upgrade` instruction here =>  `theme-upgrade-steps <http://docs.seopanel.in/installation.html#theme-upgrade-steps>`_
+			Refer :ref:`theme upgrade instructions <theme-upgrade-steps>`
 		
 		- **Re-install** - To re install the theme again to fix any issues occured
