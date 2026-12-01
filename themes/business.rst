@@ -13,7 +13,7 @@ Business Theme
    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f1419 100%); border-radius: 10px; padding: 18px 24px; margin: 16px 0 28px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(26,26,46,0.5); border: 1px solid #d4af37;">
      <div style="display: flex; align-items: center; gap: 16px;">
        <div style="background: rgba(212,175,55,0.2); border-radius: 8px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(212,175,55,0.4);">
-         <i class="fa fa-briefcase" style="color: #d4af37; font-size: 22px;"></i>
+         <i class="fas fa-briefcase" style="color: #d4af37; font-size: 22px;"></i>
        </div>
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
@@ -27,7 +27,7 @@ Business Theme
      <a href="https://www.seopanel.org/theme/l/157/business-theme/" target="_blank"
         style="display: inline-flex; align-items: center; gap: 8px; background: #d4af37; color: #1a1a2e; padding: 10px 22px; border-radius: 7px; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.3); white-space: nowrap; transition: opacity .2s;"
         onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
-       <i class="fa fa-download"></i> Download
+       <i class="fas fa-download"></i> Download
      </a>
    </div>
 
@@ -50,9 +50,9 @@ Business Theme transforms SEO Panel into a polished, enterprise-grade interface 
 
 **Best for:** Corporate websites, marketing agencies, professional services, B2B applications, and anyone who wants a premium interface distinct from the default Classic theme.
 
-~~~~~~~~~~~
+~~~~~~~~~~~~
 Key Features
-~~~~~~~~~~~
+~~~~~~~~~~~~
 
 **Custom SVG Graphics Package (10 files)**
 
@@ -125,9 +125,9 @@ Theme Statistics
      </div>
    </div>
 
-~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
 How to Install
-~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
 
 1. Purchase and download the Business Theme zip from `seopanel.org <https://www.seopanel.org/theme/l/157/business-theme/>`_
 2. Log in to SEO Panel and go to **Admin Panel → Themes Manager**

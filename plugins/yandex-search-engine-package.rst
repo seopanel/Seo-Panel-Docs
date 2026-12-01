@@ -13,7 +13,7 @@ Yandex Search Engine Package
    <div style="background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%); border-radius: 10px; padding: 18px 24px; margin: 16px 0 28px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(146,64,14,0.35);">
      <div style="display: flex; align-items: center; gap: 16px;">
        <div style="background: rgba(255,255,255,0.15); border-radius: 8px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-         <i class="fa fa-search" style="color: #fff; font-size: 22px;"></i>
+         <i class="fas fa-search" style="color: #fff; font-size: 22px;"></i>
        </div>
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
@@ -26,7 +26,7 @@ Yandex Search Engine Package
      <a href="https://www.seopanel.org/plugin/l/8/yandex-search-engine-package/" target="_blank"
         style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #92400e; padding: 10px 22px; border-radius: 7px; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.18); white-space: nowrap; transition: opacity .2s;"
         onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
-       <i class="fa fa-download"></i> Download
+       <i class="fas fa-download"></i> Download
      </a>
    </div>
 

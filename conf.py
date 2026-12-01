@@ -160,6 +160,12 @@ html_static_path = ['_static']
 
 # Custom CSS files
 html_css_files = [
+    # Every gradient banner across installation/*.rst, plugins/*.rst and
+    # themes/*.rst uses <i class="fas fa-..."> icons, but nothing ever
+    # loaded Font Awesome itself - those icons rendered as nothing on
+    # every page. Matches the version the main sp app bundles (css/
+    # fontawesome/css/all.min.css there is Font Awesome Free 5.8.2).
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css',
     'custom.css',
 ]
 

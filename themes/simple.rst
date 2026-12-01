@@ -13,7 +13,7 @@ Simple Theme
    <div style="background: linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%); border-radius: 10px; padding: 18px 24px; margin: 16px 0 28px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(55,65,81,0.35);">
      <div style="display: flex; align-items: center; gap: 16px;">
        <div style="background: rgba(255,255,255,0.15); border-radius: 8px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-         <i class="fa fa-paint-brush" style="color: #fff; font-size: 22px;"></i>
+         <i class="fas fa-paint-brush" style="color: #fff; font-size: 22px;"></i>
        </div>
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
@@ -27,7 +27,7 @@ Simple Theme
      <a href="https://www.seopanel.org/theme/l/2/simple/" target="_blank"
         style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #374151; padding: 10px 22px; border-radius: 7px; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.18); white-space: nowrap; transition: opacity .2s;"
         onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
-       <i class="fa fa-external-link"></i> Theme Page
+       <i class="fas fa-external-link-alt"></i> Theme Page
      </a>
    </div>
 
