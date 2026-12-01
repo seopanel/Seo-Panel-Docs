@@ -41,27 +41,84 @@ SEO Panel Upgrade
 Upgrade Methods
 ---------------
 
-**Method 1: Quick Upgrade (Recommended for Beginners)**
+**Method 1: One-Click Online Upgrade (Recommended)**
 
-Use **Bitnami / Softaculous / Installatron / Webuzo / AMPPS** one-click upgrade tools.
+SEO Panel can check for and install updates on its own from
+**Admin Panel → About Us → Version** - see below, no FTP/SSH or manual
+download needed for the common case.
 
-**Method 2: Manual Upgrade**
+**Method 2: Hosting Panel Tools**
 
-Follow the detailed steps below for manual upgrade with full control.
+Use **Softaculous / Installatron / Webuzo / AMPPS** one-click upgrade
+tools, if your host provides one for SEO Panel specifically.
 
-**Method 3: Docker Upgrade**
+**Method 3: Manual Upgrade**
+
+Follow the detailed steps below for manual upgrade with full control -
+needed if you've modified core files, or the online upgrade's
+preflight check fails (e.g. ``tmp/`` or the app directory itself isn't
+writable by PHP).
+
+**Method 4: Docker Upgrade**
 
 See Docker Upgrade section for containerized deployments.
 
 
-Pre-Upgrade Checklist
-----------------------
+Recommended: One-Click Online Upgrade
+----------------------------------------
 
-Before starting the upgrade, complete these essential steps:
+1. Go to **Admin Panel → About Us → Version**
+
+   .. image:: ../_static/sp_version_page.png
+
+   - **Installed Version** - read from the database (``SP_VERSION_NUMBER``), always accurate even if a sample config file elsewhere still shows an older default
+   - **Check for Updates** - a read-only check against seopanel.org's own version endpoint
+
+2. **Click "Check for Updates"**
+
+   .. image:: ../_static/sp_version_checked.png
+
+   If you're already current, that's it - nothing else to do. If a
+   newer version exists, an **Upgrade Now** button appears in its place.
+
+3. **Click "Upgrade Now"**
+
+   A confirmation dialog explains exactly what happens: SEO Panel
+   downloads the latest release and replaces your application files
+   automatically (backing up anything it overwrites first), then
+   redirects you straight into the same database-migration wizard
+   covered below.
+
+   .. admonition:: Important
+
+      This does **not** back up your database - take your own backup
+      first (see Complete Backup Procedure below). It also only
+      replaces files; any of your own modifications to core files are
+      overwritten (backed up, but overwritten) rather than merged.
+
+4. **Finish the database migration**
+
+   You land on :ref:`install/upgrade.php <upgrade-wizard-screens>`
+   automatically - the exact same requirements check and completion
+   screens as the manual method's final step.
+
+**Already uploaded the new files yourself** (FTP/SSH, outside SEO
+Panel)? The same Version page has a **Run Database Migration** button
+that skips straight to the migration wizard without trying to download
+anything - useful if you prefer to replace files by hand but don't want
+to type the ``install/upgrade.php`` URL from memory.
+
+
+Pre-Upgrade Checklist (Manual Method)
+----------------------------------------
+
+Before starting a manual upgrade, complete these essential steps:
 
 1. **Check Current Version**
 
-   Log in to SEO Panel and note your current version from the dashboard.
+   **Admin Panel → About Us → Version** shows your real installed
+   version, read from the database - not something shown on the
+   dashboard itself.
 
 2. **Review Release Notes**
 
@@ -220,6 +277,8 @@ Manual Upgrade Steps
 
 8. **Run Database Upgrade**
 
+   .. _upgrade-wizard-screens:
+
    Visit the upgrade script in your web browser:
 
    ``https://yourdomain.com/seopanel/install/upgrade.php``
@@ -253,7 +312,7 @@ Manual Upgrade Steps
 10. **Verify Upgrade**
 
     - Log in to SEO Panel admin panel
-    - Check the version number in the dashboard
+    - Check **Admin Panel → About Us → Version** shows the new version
     - Test key functionality:
       - Check websites are listed correctly
       - Run a quick rank check
