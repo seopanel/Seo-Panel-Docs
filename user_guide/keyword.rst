@@ -98,13 +98,15 @@ A sortable table comparing every active keyword's rank on a "from" and a "to" da
 
 2) Filter by **Name**, **Website** and **Period** (Day/Week/Month/Year, or your own two dates), then click **Search**
 
-   .. image:: ../_static/sp_report_search_volume.png
+   .. image:: ../_static/sp_keyword_position_summary.png
 
    - **AI Overview (Google)** - Whether that keyword currently triggers a Google AI Overview, and whether you're **Cited** inside it (with your citation position, *Eg:* ``Cited (#2)``) - needs SERP Checker enabled under **DataForSEO Settings** or **Seo Panel API Settings**
 
    - **Search Volume (Google)** - Monthly search volume for that keyword - needs **Enable for Search Volume** turned on under **DataForSEO Settings** or **Seo Panel API Settings**
 
    - Either column shows **-** for a keyword that hasn't been checked yet, not zero - don't read a dash as "no searches"
+
+   - **Tracked Competitors** - add up to 5 competitors (name + optional domain) per website to see their rank for the same keywords alongside your own, right on this page
 
    - Period is anchored to the latest date that actually has saved data for that keyword, not today's date, so results stay populated even if a cron run is behind schedule
 
@@ -119,7 +121,7 @@ For a chosen website and keyword, shows the full organic result list from the mo
 
 2) Pick a **Website** and **Keyword**, then click **Go**
 
-   .. image:: ../_static/sp_report_serparchive_aio.png
+   .. image:: ../_static/sp_serp_results_archive.png
 
    - This fills in automatically from your regular Keyword Position Checker runs - no separate setup needed, beyond enabling SERP Checker under **DataForSEO Settings** or **Seo Panel API Settings** if you want the AI Overview block to appear at all
 
