@@ -29,6 +29,11 @@ System Requirements
      </a>
    </div>
 
+The installer checks all of this for you automatically on its first
+screen - no need to verify each item by hand before starting:
+
+.. image:: ../_static/sp_install1.png
+
 1. **PHP** version *>= 8.1* - the installer's own requirements check
    (:doc:`install`) blocks anything older. PHP 8.1 is the real floor: it's
    the version where ``mysqli``'s default error-reporting behaviour

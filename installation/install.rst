@@ -234,35 +234,4 @@ For a modern, containerised deployment:
    Follow the web installer steps above.
 
 
-===============
-Video Tutorials
-===============
-
-**Tutorial 1**
-
-.. raw:: html
-
-	<div class="embed-responsive embed-responsive-16by9">
-    	<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/pVjoJDbi9KI" frameborder="0" allowfullscreen></iframe>
-    </div>
-
-
-**Tutorial 2**
-
-.. raw:: html
-
-	<div class="embed-responsive embed-responsive-16by9">
-    	<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/9CN4MDu2eNY" frameborder="0" allowfullscreen></iframe>
-    </div>
-
-
-**How to Install Seo Panel Using Softaculous**
-
-.. raw:: html
-
-	<div class="embed-responsive embed-responsive-16by9">
-    	<iframe src="https://player.vimeo.com/video/31817285" class="embed-responsive-item" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-    </div>
-
-
 If you have any issues during installation, please contact the SEO Panel team or open a ticket in the support system.
