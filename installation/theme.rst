@@ -40,13 +40,15 @@ Theme Management
 Theme Installation Process
 --------------------------
 
-Themes must be installed manually by uploading files to the server via FTP/SSH.
+Themes Manager has its own **Upload Theme** button - a drag-and-drop zip
+upload, no FTP/SSH access needed. That's the recommended method below;
+manual FTP/SSH upload is still covered afterward as an alternative.
 
 
 .. _theme-installation-steps:
 
-Manual Theme Installation Steps
---------------------------------
+Recommended: Upload Theme (No FTP Needed)
+--------------------------------------------
 
 1. **Download Theme**
 
@@ -54,91 +56,36 @@ Manual Theme Installation Steps
 
    https://www.seopanel.org/themes/
 
-   Save the theme ZIP file to your local computer.
+   Save the theme ZIP file to your local computer - leave it zipped,
+   do **not** extract it first.
 
-2. **Extract Theme Archive**
+2. **Upload the Zip**
 
-   .. code-block:: bash
+   Go to **Admin Panel => Themes Manager => Themes Manager** and click
+   **Upload Theme** (also reachable directly from the sidebar).
 
-      # Extract the theme ZIP file
-      unzip theme-name.zip
+   .. image:: ../_static/sp_theme_upload.png
 
-      # This will create a theme folder, e.g., 'odbox'
+   Drag the zip onto the drop zone, or click to browse. This same form
+   handles both a brand-new theme and upgrading an existing one of the
+   same folder name - uploading over an already-installed theme
+   re-parses its ``theme.xml`` and updates it in place instead of
+   erroring out.
 
-3. **Upload Theme Files**
+3. **Access Theme Manager**
 
-   Upload the extracted theme folder to the ``/themes/`` directory:
+   The new theme now appears in the themes list.
 
-   **Via FTP:**
-   - Connect to your server via FTP
-   - Navigate to ``/seopanel/themes/``
-   - Upload the entire theme folder (e.g., ``odbox``)
+   .. image:: ../_static/sp_theme_manager1.png
 
-   **Via SSH:**
-
-   .. code-block:: bash
-
-      # Copy theme to themes directory
-      cp -r odbox /var/www/html/seopanel/themes/
-
-      # Set proper permissions
-      chown -R www-data:www-data /var/www/html/seopanel/themes/odbox
-      find /var/www/html/seopanel/themes/odbox -type d -exec chmod 755 {} \;
-      find /var/www/html/seopanel/themes/odbox -type f -exec chmod 644 {} \;
-
-4. **Verify Theme Files**
-
-   Ensure the theme directory structure is correct:
-
-   .. code-block:: text
-
-      seopanel/
-      └── themes/
-          └── odbox/
-              ├── theme.php         # Main theme file
-              ├── style.css         # Theme stylesheet
-              ├── images/           # Theme images
-              ├── js/               # JavaScript files (if any)
-              ├── readme.txt        # Theme documentation
-              └── [other files]
-
-5. **Access Theme Manager**
-
-   Go to **Admin Panel => Themes Manager**
-
-   The new theme should appear in the themes list.
-
-   .. image:: _static/sp_theme_installation.png
-
-6. **Preview Theme** (Optional but Recommended)
-
-   Before activating:
-
-   - Click **"Preview"** to see how the theme looks
-   - Test theme responsiveness
-   - Check compatibility with your content
-   - Verify all elements display correctly
-
-7. **Activate Theme**
-
-   When ready to switch themes:
+4. **Activate Theme**
 
    - Locate the theme in the list
    - Click **"Activate"** button
    - Wait for confirmation message
    - The theme status will change to "Active"
 
-8. **Configure Theme Settings**
-
-   After activation:
-
-   - Access theme customization options (if available)
-   - Upload custom logos or images
-   - Configure color schemes
-   - Set layout preferences
-   - Adjust responsive breakpoints
-
-9. **Test Theme Functionality**
+5. **Test Theme Functionality**
 
    Thoroughly test the new theme:
 
@@ -147,9 +94,8 @@ Manual Theme Installation Steps
    - Verify mobile responsiveness
    - Check browser compatibility (Chrome, Firefox, Safari, Edge)
    - Test form submissions
-   - Verify print styles (if applicable)
 
-10. **Clear Browser Cache**
+6. **Clear Browser Cache**
 
    .. code-block:: bash
 
@@ -157,6 +103,81 @@ Manual Theme Installation Steps
       rm -rf /var/www/html/seopanel/tmp/cache/*
 
    Also clear browser cache (Ctrl+Shift+Delete) to see changes.
+
+
+Alternative: Manual FTP/SSH Installation
+--------------------------------------------
+
+Use this if your server's PHP ``upload_max_filesize``/``post_max_size``
+is too small for the zip upload above, or you prefer a CLI workflow.
+
+1. **Extract Theme Archive**
+
+   .. code-block:: bash
+
+      # Extract the theme ZIP file
+      unzip theme-name.zip
+
+      # This will create a theme folder matching its own name, e.g., 'business'
+
+2. **Upload Theme Files**
+
+   Upload the extracted theme folder to the ``/themes/`` directory:
+
+   **Via FTP:**
+   - Connect to your server via FTP
+   - Navigate to ``/seopanel/themes/``
+   - Upload the entire theme folder
+
+   **Via SSH:**
+
+   .. code-block:: bash
+
+      # Copy theme to themes directory
+      cp -r business /var/www/html/seopanel/themes/
+
+      # Set proper permissions
+      chown -R www-data:www-data /var/www/html/seopanel/themes/business
+      find /var/www/html/seopanel/themes/business -type d -exec chmod 755 {} \;
+      find /var/www/html/seopanel/themes/business -type f -exec chmod 644 {} \;
+
+3. **Verify Theme Files**
+
+   Ensure the theme directory structure is correct - this is what the
+   Themes Manager actually requires, not a WordPress-style
+   ``theme.php``/``header.php``/``footer.php`` set some older guides
+   describe:
+
+   .. code-block:: text
+
+      seopanel/
+      └── themes/
+          └── business/
+              ├── theme.xml         # Required - name/version/author/description, parsed on install/upgrade
+              ├── css/              # Stylesheets
+              ├── images/           # Theme images
+              └── views/            # .ctp.php view templates, one subfolder per controller
+
+   .. code-block:: xml
+
+      <!-- theme.xml -->
+      <?xml version="1.0" encoding="UTF-8"?>
+      <theme>
+          <author>Your Name</author>
+          <name>My Custom Theme</name>
+          <description>A custom theme for SEO Panel</description>
+          <version>1.0.0</version>
+          <website>https://example.com</website>
+      </theme>
+
+4. **Access Theme Manager**
+
+   Go to **Admin Panel => Themes Manager**
+
+   The new theme should appear in the themes list the same way it would
+   after an upload (step 3 of the Upload Theme method above).
+
+5. **Activate and test** as in steps 4-6 above.
 
 
 Theme Upgrade Steps
@@ -173,13 +194,41 @@ Theme Upgrade Steps
 Theme Upgrade Process
 ---------------------
 
-Themes must be upgraded manually by replacing theme files on the server.
+Uploading a new version's zip through the same **Upload Theme** form
+used for installation (above) *is* the upgrade process: if a theme of
+that same folder name is already registered, the upload replaces its
+files and re-parses ``theme.xml`` for the new version in one step.
+
+1. **Download the new version**
+
+   https://www.seopanel.org/themes/
+
+2. **Switch to the default theme temporarily** (recommended)
+
+   Go to **Admin Panel => Themes Manager** and activate another theme
+   before upgrading, so the site has something working while the active
+   theme's files are mid-replace.
+
+3. **Upload it the same way as a fresh install**
+
+   **Admin Panel => Themes Manager => Upload Theme**, drop the new zip.
+
+4. **Reactivate and verify**
+
+   - Click **"Activate"** on the upgraded theme
+   - Clear cache: ``rm -rf seopanel/tmp/cache/*``
+   - Test all pages, responsive layout, and any custom features
 
 
 .. _theme-upgrade-steps:
 
-Manual Theme Upgrade Steps
----------------------------
+Alternative: Manual FTP/SSH Upgrade (With Custom Changes to Preserve)
+--------------------------------------------------------------------------
+
+Use this if you've directly modified the theme's own files (custom CSS,
+edited ``.ctp.php`` views) and need to merge those changes into the new
+version rather than simply overwriting them - a zip upload alone would
+replace your customizations.
 
 1. **Check Current Version**
 
@@ -193,7 +242,7 @@ Manual Theme Upgrade Steps
 
       # Create timestamped backup of current theme
       cd /var/www/html/seopanel/themes/
-      cp -r odbox odbox_backup_$(date +%Y%m%d_%H%M%S)
+      cp -r business business_backup_$(date +%Y%m%d_%H%M%S)
 
       # Or via FTP: Download the theme folder
 
@@ -201,36 +250,23 @@ Manual Theme Upgrade Steps
 
    Create a list of any custom modifications:
 
-   - Custom CSS in style.css
-   - Modified template files
+   - Custom CSS in css/
+   - Modified .ctp.php view files
    - Custom images or logos
-   - Configuration changes
 
-4. **Export Customizations**
-
-   Save any custom code or settings:
-
-   .. code-block:: bash
-
-      # Save custom CSS
-      cp odbox/style.css odbox_custom_styles_$(date +%Y%m%d).css
-
-      # Save custom images
-      cp -r odbox/images/custom odbox_custom_images_backup/
-
-5. **Download New Version**
+4. **Download New Version**
 
    Download the latest theme version from:
 
    https://www.seopanel.org/themes/
 
-6. **Switch to Default Theme** (Recommended)
+5. **Switch to Default Theme** (Recommended)
 
    Go to **Admin Panel => Themes Manager**
 
    Activate the default theme temporarily to avoid issues during upgrade.
 
-7. **Replace Theme Files**
+6. **Replace Theme Files**
 
    **Via FTP:**
    - Delete the old theme folder (after backing up!)
@@ -241,43 +277,44 @@ Manual Theme Upgrade Steps
    .. code-block:: bash
 
       # Remove old theme (backup already created)
-      rm -rf /var/www/html/seopanel/themes/odbox
+      rm -rf /var/www/html/seopanel/themes/business
 
       # Extract and copy new version
-      unzip odbox-new.zip
-      cp -r odbox /var/www/html/seopanel/themes/
+      unzip business-new.zip
+      cp -r business /var/www/html/seopanel/themes/
 
       # Set proper permissions
-      chown -R www-data:www-data /var/www/html/seopanel/themes/odbox
-      find /var/www/html/seopanel/themes/odbox -type d -exec chmod 755 {} \;
-      find /var/www/html/seopanel/themes/odbox -type f -exec chmod 644 {} \;
+      chown -R www-data:www-data /var/www/html/seopanel/themes/business
+      find /var/www/html/seopanel/themes/business -type d -exec chmod 755 {} \;
+      find /var/www/html/seopanel/themes/business -type f -exec chmod 644 {} \;
 
-8. **Reapply Customizations**
+7. **Reapply Customizations**
 
    Carefully merge your custom changes:
 
    .. code-block:: bash
 
       # Review differences between old and new
-      diff -r odbox_backup_* odbox/
+      diff -r business_backup_* business/
 
       # Manually merge custom changes into new theme
       # DO NOT simply copy old files over new ones!
 
-9. **Run Theme Upgrade** (If Required)
+8. **Pick Up the New Version in Theme Manager** (If Required)
 
    Go to **Admin Panel => Themes Manager**
 
    - Find the upgraded theme
-   - Select **"Upgrade"** from the action dropdown
-   - Confirm to run any database updates
+   - Select **"Upgrade"** from the action dropdown - this re-parses
+     ``theme.xml`` for the files you just replaced by hand (the zip
+     upload path above does this automatically; manual FTP/SSH doesn't)
    - Wait for completion
 
-10. **Reactivate Theme**
+9. **Reactivate Theme**
 
-    - Click **"Activate"** on the upgraded theme
-    - Clear cache: ``rm -rf seopanel/tmp/cache/*``
-    - Refresh browser cache
+   - Click **"Activate"** on the upgraded theme
+   - Clear cache: ``rm -rf seopanel/tmp/cache/*``
+   - Refresh browser cache
 
 11. **Verify Upgrade**
 
@@ -370,7 +407,7 @@ Troubleshooting Theme Issues
 **Issue: Theme doesn't appear in Theme Manager**
 
 - Check the theme folder is in ``/themes/`` directory
-- Verify the theme has a valid ``theme.php`` file
+- Verify the theme has a valid ``theme.xml`` file
 - Check file permissions (755 for directories, 644 for files)
 - Review error logs: ``seopanel/tmp/logs/``
 
@@ -475,46 +512,56 @@ Theme Resources
 - **GitHub Issues:** https://github.com/seopanel/seopanel/issues
 - **Support System:** Open tickets through official website
 
-**Popular SEO Panel Themes:**
+**Themes bundled with SEO Panel:**
 
-- Classic Theme - Traditional SEO Panel design
-- Modern Theme - Contemporary flat design
-- Dark Theme - Dark mode interface
-- Minimal Theme - Clean, minimalist design
-- Responsive Theme - Mobile-first responsive design
+- **Classic** - the original, default SEO Panel theme
+- **Business** - a professional theme with a navy and gold colour scheme
+- **Simple** - a stripped-down theme kept in sync with Classic's feature
+  set at each release
+
+See :doc:`../themes/classic`, :doc:`../themes/business` and
+:doc:`../themes/simple` for more on each one.
 
 
 Custom Theme Development
 ------------------------
 
-For developers wanting to create custom themes:
+For developers wanting to create custom themes - based directly on the
+Classic theme's own real layout, not a WordPress-style
+theme.php/header.php/footer.php convention:
 
 **Basic Theme Structure:**
 
 .. code-block:: text
 
    mytheme/
-   ├── theme.php          # Theme configuration
-   ├── style.css          # Main stylesheet
-   ├── header.php         # Header template
-   ├── footer.php         # Footer template
-   ├── sidebar.php        # Sidebar template
-   ├── functions.php      # Theme functions
-   ├── images/            # Theme images
-   ├── js/                # JavaScript files
-   └── readme.txt         # Documentation
+   ├── theme.xml           # Required - name/version/author/description
+   ├── css/                # Stylesheets
+   ├── images/             # Theme images
+   └── views/
+       ├── layout/
+       │   └── default.ctp.php     # The shared page shell every view renders into
+       ├── common/                  # Shared partials (menus, header bits)
+       ├── home.ctp.php             # One .ctp.php (or subfolder of them)
+       │   ...                      # per controller - dashboard/, keyword/,
+       │   ...                      # website/, settings/, etc.
 
-**Theme Configuration (theme.php):**
+   A theme only needs views for the controllers it actually overrides -
+   see an existing theme (``themes/classic``, ``themes/business`` or
+   ``themes/simple``) for the full real list.
 
-.. code-block:: php
+**Theme Configuration (theme.xml):**
 
-   <?php
-   // Theme Name: My Custom Theme
-   // Description: A custom theme for SEO Panel
-   // Version: 1.0.0
-   // Author: Your Name
-   // Requires: SEO Panel 4.x or higher
-   ?>
+.. code-block:: xml
+
+   <?xml version="1.0" encoding="UTF-8"?>
+   <theme>
+       <author>Your Name</author>
+       <name>My Custom Theme</name>
+       <description>A custom theme for SEO Panel</description>
+       <version>1.0.0</version>
+       <website>https://example.com</website>
+   </theme>
 
 **Development Best Practices:**
 

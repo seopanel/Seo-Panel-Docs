@@ -40,13 +40,16 @@ Plugin Management
 Plugin Installation Process
 ---------------------------
 
-Plugins must be installed manually by uploading files to the server via FTP/SSH.
+Seo Plugins Manager has its own **Upload Plugin** button - a drag-and-drop
+zip upload, no FTP/SSH access needed. That's the recommended method below;
+manual FTP/SSH upload (for servers that block large uploads, or CLI-based
+workflows) is still covered afterward as an alternative.
 
 
 .. _plugin-installation-steps:
 
-Manual Plugin Installation Steps
----------------------------------
+Recommended: Upload Plugin (No FTP Needed)
+-------------------------------------------
 
 1. **Download Plugin**
 
@@ -54,39 +57,87 @@ Manual Plugin Installation Steps
 
    https://www.seopanel.org/plugins/
 
-   Save the plugin ZIP file to your local computer.
+   Save the plugin ZIP file to your local computer - leave it zipped,
+   do **not** extract it first.
 
-2. **Extract Plugin Archive**
+2. **Upload the Zip**
+
+   Go to **Admin Panel => Seo Plugins Manager => Seo Plugins Manager**
+   and click **Upload Plugin** (also reachable directly from the sidebar).
+
+   .. image:: ../_static/sp_plugin_upload.png
+
+   Drag the zip onto the drop zone, or click to browse. This same form
+   handles both a brand-new plugin and upgrading an existing one of the
+   same name - if a plugin with that folder name is already installed,
+   uploading replaces it in place and re-parses its version instead of
+   erroring out.
+
+3. **Access Plugin Manager**
+
+   The new plugin now appears in the plugins list.
+
+   .. image:: ../_static/sp_plugin_manager1.png
+
+4. **Activate Plugin**
+
+   - Locate the plugin in the list
+   - Click **"Activate"** button
+   - Wait for confirmation message
+   - The plugin status will change to "Active"
+
+5. **Configure Plugin**
+
+   After activation, access the plugin from **"Plugins"** in the top
+   navigation and configure its settings (shown here is the bundled Meta
+   Tag Generator plugin's own settings screen, reached the same way):
+
+   .. image:: ../_static/sp_meta_tag_generator.png
+
+6. **Test Plugin Functionality**
+
+   - Run a test operation with the plugin
+   - Check for any error messages
+   - Verify results are displayed correctly
+
+
+Alternative: Manual FTP/SSH Installation
+------------------------------------------
+
+Use this if your server's PHP ``upload_max_filesize``/``post_max_size``
+is too small for the zip upload above, or you prefer a CLI workflow.
+
+1. **Extract Plugin Archive**
 
    .. code-block:: bash
 
       # Extract the plugin ZIP file
       unzip plugin-name.zip
 
-      # This will create a plugin folder, e.g., 'linkdiagnosis'
+      # This will create a plugin folder, e.g., 'link-diagnosis'
 
-3. **Upload Plugin Files**
+2. **Upload Plugin Files**
 
    Upload the extracted plugin folder to the ``/plugins/`` directory:
 
    **Via FTP:**
    - Connect to your server via FTP
    - Navigate to ``/seopanel/plugins/``
-   - Upload the entire plugin folder (e.g., ``linkdiagnosis``)
+   - Upload the entire plugin folder (e.g., ``link-diagnosis``)
 
    **Via SSH:**
 
    .. code-block:: bash
 
       # Copy plugin to plugins directory
-      cp -r linkdiagnosis /var/www/html/seopanel/plugins/
+      cp -r link-diagnosis /var/www/html/seopanel/plugins/
 
       # Set proper permissions
-      chown -R www-data:www-data /var/www/html/seopanel/plugins/linkdiagnosis
-      find /var/www/html/seopanel/plugins/linkdiagnosis -type d -exec chmod 755 {} \;
-      find /var/www/html/seopanel/plugins/linkdiagnosis -type f -exec chmod 644 {} \;
+      chown -R www-data:www-data /var/www/html/seopanel/plugins/link-diagnosis
+      find /var/www/html/seopanel/plugins/link-diagnosis -type d -exec chmod 755 {} \;
+      find /var/www/html/seopanel/plugins/link-diagnosis -type f -exec chmod 644 {} \;
 
-4. **Verify Plugin Files**
+3. **Verify Plugin Files**
 
    Ensure the plugin directory structure is correct:
 
@@ -94,42 +145,28 @@ Manual Plugin Installation Steps
 
       seopanel/
       └── plugins/
-          └── linkdiagnosis/
-              ├── plugin.php        # Main plugin file
-              ├── readme.txt        # Plugin documentation
-              ├── install.php       # Installation script (if any)
+          └── link-diagnosis/
+              ├── link-diagnosis.ctrl.php   # Main controller - {PluginName}.ctrl.php, required
+              ├── plugin.xml                 # Name/version/author metadata, required
+              ├── conf.php                   # Plugin-specific config constants, optional
+              ├── views/  (or themes/{theme}/views/)  # .ctp.php view files
               └── [other files]
 
-5. **Access Plugin Manager**
+   ``{PluginName}.ctrl.php`` and ``plugin.xml`` are what the Plugin
+   Manager actually requires - there's no single ``plugin.php``/
+   ``install.php`` pair like some older guides describe. ``conf.php``
+   and a per-theme ``views/`` split are common but not universal - the
+   bundled Meta Tag Generator plugin, for example, skips ``conf.php``
+   entirely and keeps a single flat ``views/`` folder.
+
+4. **Access Plugin Manager**
 
    Go to **Admin Panel => Seo Plugins Manager**
 
-   The new plugin should appear in the plugins list.
+   The new plugin should appear in the plugins list the same way it
+   would after an upload (step 3 of the Upload Plugin method above).
 
-   .. image:: _static/sp_plugin_installation1.png
-
-6. **Activate Plugin**
-
-   - Locate the plugin in the list
-   - Click **"Activate"** button
-   - Wait for confirmation message
-   - The plugin status will change to "Active"
-
-7. **Configure Plugin**
-
-   After activation:
-
-   - Access the plugin from **"Seo Plugins"** in the main menu
-   - Configure plugin settings as needed
-   - Set up any required API keys or credentials
-
-   .. image:: _static/sp_plugin_installation2.png
-
-8. **Test Plugin Functionality**
-
-   - Run a test operation with the plugin
-   - Check for any error messages
-   - Verify results are displayed correctly
+5. **Activate and configure** as in steps 4-6 above.
 
 
 Plugin Upgrade Steps
@@ -146,13 +183,37 @@ Plugin Upgrade Steps
 Plugin Upgrade Process
 ----------------------
 
-Plugins must be upgraded manually by replacing plugin files on the server.
+Uploading a new version's zip through the same **Upload Plugin** form
+used for installation (above) *is* the upgrade process: if a plugin of
+that same folder name is already registered, the upload replaces its
+files, re-parses ``plugin.xml`` for the new version, **and automatically
+runs its ``upgrade.sql``** against the database in one step - no backup/
+replace dance needed for the common case.
+
+1. **Download the new version**
+
+   https://www.seopanel.org/plugins/
+
+2. **Upload it the same way as a fresh install**
+
+   **Admin Panel => Seo Plugins Manager => Upload Plugin**, drop the new
+   zip. The success message tells you which version you upgraded from/to.
+
+3. **Verify**
+
+   - Check the version number in Plugin Manager
+   - Test all plugin features
+   - Review logs for any errors
 
 
 .. _plugin-upgrade-steps:
 
-Manual Plugin Upgrade Steps
-----------------------------
+Alternative: Manual FTP/SSH Upgrade
+--------------------------------------
+
+Use this if you replaced the plugin's files by FTP/SSH instead of
+uploading a zip - the files are already in place, but the database
+migration (if the plugin ships one) hasn't run yet.
 
 1. **Check Current Version**
 
@@ -174,8 +235,8 @@ Manual Plugin Upgrade Steps
    .. code-block:: bash
 
       # Backup the current plugin folder
-      cp -r /var/www/html/seopanel/plugins/linkdiagnosis \
-            /var/www/html/seopanel/plugins/linkdiagnosis_backup_$(date +%Y%m%d)
+      cp -r /var/www/html/seopanel/plugins/link-diagnosis \
+            /var/www/html/seopanel/plugins/link-diagnosis_backup_$(date +%Y%m%d)
 
       # Or via FTP: Download the plugin folder to your computer
 
@@ -202,16 +263,16 @@ Manual Plugin Upgrade Steps
    .. code-block:: bash
 
       # Remove old plugin (backup already created)
-      rm -rf /var/www/html/seopanel/plugins/linkdiagnosis
+      rm -rf /var/www/html/seopanel/plugins/link-diagnosis
 
       # Extract and copy new version
-      unzip linkdiagnosis-new.zip
-      cp -r linkdiagnosis /var/www/html/seopanel/plugins/
+      unzip link-diagnosis-new.zip
+      cp -r link-diagnosis /var/www/html/seopanel/plugins/
 
       # Set proper permissions
-      chown -R www-data:www-data /var/www/html/seopanel/plugins/linkdiagnosis
-      find /var/www/html/seopanel/plugins/linkdiagnosis -type d -exec chmod 755 {} \;
-      find /var/www/html/seopanel/plugins/linkdiagnosis -type f -exec chmod 644 {} \;
+      chown -R www-data:www-data /var/www/html/seopanel/plugins/link-diagnosis
+      find /var/www/html/seopanel/plugins/link-diagnosis -type d -exec chmod 755 {} \;
+      find /var/www/html/seopanel/plugins/link-diagnosis -type f -exec chmod 644 {} \;
 
 7. **Run Database Upgrade** (If Required)
 
@@ -265,14 +326,14 @@ Troubleshooting Plugin Issues
 **Issue: Plugin doesn't appear in Plugin Manager**
 
 - Check the plugin folder is in ``/plugins/`` directory
-- Verify the plugin has a valid ``plugin.php`` file
+- Verify the plugin has a valid ``plugin.xml`` and a ``{PluginName}.ctrl.php`` matching the folder name
 - Check file permissions (755 for directories, 644 for files)
 - Review error logs: ``seopanel/tmp/logs/``
 
 **Issue: Plugin activation fails**
 
 - Check database connectivity
-- Verify plugin has proper install.php if required
+- Verify the plugin's ``database.sql`` (if it ships one) ran without error
 - Check PHP error logs for specific errors
 - Ensure database user has CREATE/ALTER permissions
 

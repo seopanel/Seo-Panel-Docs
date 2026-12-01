@@ -18,9 +18,16 @@ From this section we can manage seo panel plugins
 1) Go to **Admin Panel => Seo Plugins Manager => Seo Plugins Manager**
 
 	Refer :ref:`plugin installation instructions <plugin-installation-steps>`
-	
-   .. image:: ../_static/sp_plugin_manager1.png   
-	
+
+   .. image:: ../_static/sp_plugin_manager1.png
+
+   **Upload Plugin** (top of this page, or directly from the sidebar) is
+   the fastest way to get a plugin into this list - drag in a plugin zip
+   and it installs (or upgrades an already-installed plugin of the same
+   name) with no FTP/SSH needed.
+
+   .. image:: ../_static/sp_plugin_upload.png
+
 
 2) The following options explain how each properties can be used
 

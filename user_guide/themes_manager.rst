@@ -18,9 +18,16 @@ From this section we can manage seo panel themes
 1) Go to **Admin Panel => Themes Manager => Themes Manager**
 
 	Refer :ref:`theme installation instructions <theme-installation-steps>`
-	
-   .. image:: ../_static/sp_theme_manager1.png   
-	
+
+   .. image:: ../_static/sp_theme_manager1.png
+
+   **Upload Theme** (top of this page, or directly from the sidebar) is
+   the fastest way to get a theme into this list - drag in a theme zip
+   and it installs (or upgrades an already-installed theme of the same
+   name) with no FTP/SSH needed.
+
+   .. image:: ../_static/sp_theme_upload.png
+
 
 2) The following options explain how each properties can be used
 
