@@ -196,7 +196,7 @@ In this section you can configure site auditor general settings.
    
    - **Maximum number of pages allowed per website** - The maximum number of pages can be crawled in a project(Default value is `500`) 
    
-   - **Site auditor crawl delay between each pages** - Delay between each page reports generation(Default value is `20`). We recommend not decrease this value for betetr report generation. 
+   - **Site auditor crawl delay between each pages** - Delay between each page reports generation(Default value is `10`). We recommend not decrease this value for better report generation.
    
    - **Crawl relative links in a page** - Allow project to crawl the relative links in each page
 

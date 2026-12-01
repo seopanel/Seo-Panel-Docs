@@ -61,7 +61,7 @@ increase backlinks to your website. This makes real outbound requests to third-p
 
 6) For each directory shown, enter or confirm
 
-   - **Directory** - Show the directory link where wbesite id submitted
+   - **Directory** - Show the directory link where website is submitted
 
    - **Pagerank (legacy)** - The directory's last-known PageRank, before Google discontinued it
 
@@ -69,15 +69,15 @@ increase backlinks to your website. This makes real outbound requests to third-p
 
    - **Reciprocal Link** - The reciprocal page link, where you have added submission directory website link. You can change it according to the requirements.
    
-   - **Enter the code shown** - Enter the captacha text shown in the image. If image is not clear, please click on **Reload** button to reload the captcha again. 
+   - **Enter the code shown** - Enter the captcha text shown in the image. If image is not clear, please click on **Reload** button to reload the captcha again.
    
    - **Submit Options**
       
       - **Cancel** - To cancel the submission
       
-      - **Skip** - To skip the current directory. It wil load next directory, with out submission to current directory.
-      
-      - **Reload** - To relead the current directory submission form **Eg:** If captcha image is not clear, reload to get new captcha image
+      - **Skip** - To skip the current directory. It will load next directory, with out submission to current directory.
+
+      - **Reload** - To reload the current directory submission form **Eg:** If captcha image is not clear, reload to get new captcha image
       
       - **Submit** - Submit to the current directory shown in the form
    

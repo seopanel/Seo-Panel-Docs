@@ -31,7 +31,7 @@ Saturation Reports
 
 This section will show the saturation reports of websites
 
-1) Go to **Seo Tools =>  Search Engine Saturation => Saturation Reports**
+1) Go to **Seo Tools => Search Engine Saturation => Saturation Reports**
 
 2) Enter search filter details as following screen shot
 

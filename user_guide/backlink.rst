@@ -11,7 +11,7 @@ Backlinks Checker
 Quick Backlinks Checker
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-This feature used to find the **backlink of a website** by **with out storing any data** in database. Needs a Moz API token configured first - see **Admin Panel => System Settings => MOZ Settings**.
+This feature used to find the **backlink of a website** by **with out storing any data** in database. Needs a Moz API token configured first - see :doc:`moz_settings`.
 
 
 1) Go to **Seo Tools => Backlinks Checker => Quick Backlinks Checker**

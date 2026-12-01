@@ -7,7 +7,7 @@
 Rank Checker
 ~~~~~~~~~~~~~~
 
-Rank Checker reports a website's Moz authority metrics - **Domain Authority**, **Page Authority** and **Spam Score** (Alexa Rank is gone - Amazon retired the Alexa service in 2022 and Seo Panel no longer queries it). Needs a Moz API token configured first - see **Admin Panel => System Settings => MOZ Settings**.
+Rank Checker reports a website's Moz authority metrics - **Domain Authority**, **Page Authority** and **Spam Score** (Alexa Rank is gone - Amazon retired the Alexa service in 2022 and Seo Panel no longer queries it). Needs a Moz API token configured first - see :doc:`moz_settings`.
 
 ~~~~~~~~~~~~~~~~~~~
 Quick Rank Checker
