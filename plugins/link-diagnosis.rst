@@ -32,9 +32,6 @@ Link Diagnosis
 
 Link Diagnosis is a powerful SEO Panel plugin that gives you complete visibility into your backlink profile. Track backlinks for your own websites and your competitors, analyse anchor text distribution, identify lost or broken links, and generate scheduled reports automatically — all from within SEO Panel.
 
-.. image:: ../_static/sp_ld_dashboard.png
-   :alt: Link Diagnosis Plugin dashboard showing backlink overview and project statistics in SEO Panel
-
 The plugin menu provides the following sections:
 
 - **Projects Manager** – Organise your backlink tracking by project and website
@@ -152,19 +149,21 @@ Backlink Reports is the main analysis view. It shows all backlinks collected for
 
 Switch between report views using the tabs at the top:
 
-- **All Backlinks** – Full list of all collected backlinks
-- **Report Summary** – Aggregated overview of the entire backlink profile
-- **Lost Links** – Links that were previously found but are now broken or missing
+- **Report Summary** – Aggregated overview of the entire backlink profile, with charts
+- **Backlinks Reports** – Full list of all collected backlinks
+- **Popular Anchors** – Anchor text usage broken down by link quality - see :ref:`ld-anchor-reports`
+- **Not Crawled** – Backlinks not yet fetched/processed by the service provider
+- **Lost Link** – Links that were previously found but are now broken or missing
 - **Missing Title** – Backlinks where the linking page has no title tag
-- **Nofollow Links** – Backlinks with a ``rel="nofollow"`` attribute
+- **Nofollow** – Backlinks with a ``rel="nofollow"`` attribute
 
 **Filters**
 
 - **Project** – Select the project
 - **Tracker** – Select the specific backlink tracker
-- **Link Type** – Filter by All, Broken, Missing, or Nofollow
+- **Link Type** – Filter by link quality/status: Excellent, Great, Good, Poor, Lost Link, Missing Title or Nofollow
 - **Search** – Full-text search across link URLs and anchor text
-- **Spam Score** – Filter by Low (1–30%), Medium (31–60%) or High (61–100%) spam score
+- **Spam Score** – Filter by Low, Medium or High spam score
 - **Anchor** – Filter by a specific anchor text
 
 ~~~~~~~~~~~~~~~~
@@ -174,28 +173,30 @@ Backlink Details
 .. image:: ../_static/sp_ld_backlink_details.png
    :alt: Link Diagnosis backlink detail view showing domain authority, anchor text and link attributes
 
-Clicking any backlink in the report opens its detail view, which shows:
+Clicking **View Details** on any backlink opens its detail view, which shows:
 
-- Source URL and target URL
-- Anchor text and link type (dofollow / nofollow)
-- Domain authority and spam score
-- HTTP status code
-- First seen and last checked dates
+- **Backlink URL** – the page containing the link
+- **Link Found** – the target URL it points to
+- **Domain Authority** and **Page Authority**
+- **Spam Score**, with a Low/Medium/High risk label
+- **Anchor** text
+- **Outbound Links** – total links on the source page
+- **Score** – the plugin's own overall link-quality score
 
-~~~~~~~~~~~
-Lost Links
-~~~~~~~~~~~
+~~~~~~~~~
+Lost Link
+~~~~~~~~~
 
 .. image:: ../_static/sp_ld_lost_link.png
-   :alt: Link Diagnosis Lost Links report showing broken and missing backlinks with their last known status
+   :alt: Link Diagnosis Lost Link report showing broken and missing backlinks with their quality scores
 
-The **Lost Links** tab highlights backlinks that were previously active but are no longer found at the source page. Use this report to:
+The **Lost Link** tab highlights backlinks that were previously active but are no longer found at the source page. Use this report to:
 
 - Identify backlinks that need to be reclaimed
 - Contact webmasters to restore removed links
 - Prioritise link recovery campaigns
 
-Each lost link shows the source URL, anchor text, last known status and the date it was last seen.
+Each row shows the same columns as the Backlinks Reports tab (Domain Authority, Page Authority, Spam Score, Anchor, Outbound Links and Score), badged **Lost Link** under Link Type - and **Missing Title** too, where the page also has no title tag.
 
 ~~~~~~~~~~~~~~~
 Report Summary
@@ -203,28 +204,28 @@ Report Summary
 
 The **Report Summary** tab provides an aggregated overview of your entire backlink profile for the selected tracker.
 
+.. image:: ../_static/sp_ld_dashboard.png
+   :alt: Link Diagnosis Report Summary showing backlink overview, link quality distribution, issues and charts
+
 It includes:
 
-- Total backlinks and crawled backlinks count
-- Unique anchor text count
-- Dofollow vs. nofollow breakdown
-- Spam score distribution (Low / Medium / High)
-- Link type breakdown (Active, Broken, Missing, Nofollow)
+- **Backlinks Overview** – Total Backlinks, Crawled Backlinks, Unique Anchors and Nofollow counts, each with a percentage
+- **Link Quality Distribution** – Excellent, Great, Good and Poor counts (by the plugin's own Score), each with a percentage
+- **Issues** – Lost Links, Missing Title and High Spam Score counts, each with a percentage
+- **Visual Analytics** – a Link Quality Distribution donut chart, a Backlinks Overview bar chart, and a combined Complete Backlink Analysis bar chart across every metric above
 
 Export and Print options are available for sharing or archiving the summary.
 
+.. _ld-anchor-reports:
+
 ~~~~~~~~~~~~~~~
-Anchor Reports
+Popular Anchors
 ~~~~~~~~~~~~~~~
 
 .. image:: ../_static/sp_ld_anchors.png
-   :alt: Link Diagnosis Anchor Reports showing anchor text frequency and distribution across backlinks
+   :alt: Link Diagnosis Popular Anchors tab showing anchor text broken down by link quality
 
-The **Anchor Reports** section (accessible from the report view) shows the distribution of anchor text across all backlinks in the selected tracker. For each anchor you can see:
-
-- Anchor text string
-- Number of backlinks using that anchor
-- Percentage share of total anchors
+The **Popular Anchors** tab shows every anchor text used across the tracker's backlinks, broken down by link quality. For each anchor you can see the count of backlinks using it that scored **Excellent**, **Great**, **Good**, **Poor** or **Nofollow**, plus a **Total** column.
 
 Export and Print options are available.
 
