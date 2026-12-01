@@ -36,6 +36,15 @@ This guide explains, how user setup seo panel according to their requirement.
 
    user_guide/website
    user_guide/ai_visibility
+   user_guide/ai_setup
+   user_guide/ai_visibility_summary
+   user_guide/ai_perception_check
+   user_guide/ai_serp_overview
+   user_guide/ai_referral_report
+   user_guide/ai_bot_crawlers
+   user_guide/ai_manage_platforms
+   user_guide/ai_schema_generator
+   user_guide/ai_insights
    user_guide/mcp_access
    user_guide/scheduler_health
    user_guide/settings

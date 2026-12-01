@@ -122,7 +122,7 @@ You can also schedule reports for different users
 
       Both digests are sent by the same cron job as your other scheduled reports - see :ref:`Cron Command <report-cron-command>` below. Nothing extra to set up beyond the cron job itself
 
-   - **AI Perception email notification** - New in Seo Panel 7.0.0. Enables a digest of this user's **AI Perception Check** scheduled-tracking results (see :doc:`ai_visibility`)
+   - **AI Perception email notification** - New in Seo Panel 7.0.0. Enables a digest of this user's **AI Perception Check** scheduled-tracking results (see :doc:`ai_perception_check`)
 
    - **Webhook URL** / **Platform** - New in Seo Panel 7.0.0. Sends a short summary, with a link back to Seo Panel, to this URL every time any email notification above would be sent - **Slack**, **Discord** or **Generic / Custom (JSON)**. Leave the URL blank to disable. **Send Test Notification** sends a sample payload immediately, so you can confirm the webhook URL works before relying on it
 

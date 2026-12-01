@@ -24,7 +24,7 @@ The default tab - everything at a glance for the selected website:
 .. image:: ../_static/sp_dashboard.png
 
 - **Website Statistics** - Domain/Page Authority, Spam Score, Backlinks, Pages Indexed
-- **AI Visibility** - a condensed version of :doc:`ai_visibility`'s AI Visibility Summary, with quick links to connect via MCP or add to SEO Diary
+- **AI Visibility** - a condensed version of :doc:`ai_visibility_summary`, with quick links to connect via MCP or add to SEO Diary
 - **Keyword Statistics**, **Keyword Distribution by Rank**, **Ranking Volatility**, **Ranking Trends**, **Top Keywords** and **Recent Activity** - see :doc:`keyword` for the full Keyword Position Checker these summarize
 
 **Other tabs**
