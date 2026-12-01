@@ -31,8 +31,55 @@ User Guide
 
 This guide explains, how user setup seo panel according to their requirement.
 
+.. raw:: html
+
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0;">
+
+     <a href="user_guide/website.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #14b8a6; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">① Website Management</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Add every website you'll track - every other tool works against this list. Start here.</div>
+     </a>
+
+     <a href="user_guide/ai_visibility.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #8b5cf6; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#c4b5fd';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #3b1d6e; margin-bottom: 4px;">AI Visibility</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Track your site across ChatGPT, Gemini and Google AI Overviews.</div>
+     </a>
+
+     <a href="user_guide/seo_checker_tools.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #ea580c; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#fdba74';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #7c2d12; margin-bottom: 4px;">SEO Checker Tools</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Keyword rank, backlinks, saturation, site audits and directory submission.</div>
+     </a>
+
+     <a href="user_guide/integrations.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#7dd3fc';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0c4a6e; margin-bottom: 4px;">Integrations</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Google Search Console, Analytics, PageSpeed, social and review sites.</div>
+     </a>
+
+     <a href="user_guide/reports_logs.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#a5b4fc';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #312e81; margin-bottom: 4px;">Reports &amp; Logs</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">The dashboard, scheduled reports, crawl/proxy/mail logs and cron health.</div>
+     </a>
+
+     <a href="user_guide/site_administration.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #475569; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#94a3b8';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #1e293b; margin-bottom: 4px;">Site Administration</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Users, Seo Tools/Plugins/Themes managers, proxies and search engines.</div>
+     </a>
+
+     <a href="user_guide/settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">System, Moz, Google, DataForSEO, Local AI, Mail settings and the audit log.</div>
+     </a>
+
+     <a href="user_guide/my_account.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #ec4899; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#f9a8d4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #831843; margin-bottom: 4px;">My Account</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Your profile, two-factor auth, alerts, connections and MCP access.</div>
+     </a>
+
+   </div>
+
 .. toctree::
-   :maxdepth: 3  
+   :hidden:
+   :maxdepth: 3
 
    user_guide/website
    user_guide/ai_visibility
