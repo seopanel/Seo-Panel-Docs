@@ -67,3 +67,16 @@ AI Visibility
    </div>
 
 All nine are reached from **Seo Tools => AI Visibility** in the left menu. You'll also find the **AI Visibility email notification** and **AI Insights email notification** toggles under **Admin Panel => Reports Manager => Schedule Reports** - they gate the weekly AI Visibility/AI Insights digest emails and the AI Visibility block in the periodic Overall Report Summary email, all sent by the same cron job that already generates your other scheduled reports.
+
+.. toctree::
+   :hidden:
+
+   ai_setup
+   ai_visibility_summary
+   ai_perception_check
+   ai_serp_overview
+   ai_referral_report
+   ai_bot_crawlers
+   ai_manage_platforms
+   ai_schema_generator
+   ai_insights

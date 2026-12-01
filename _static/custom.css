@@ -1,5 +1,22 @@
 /* Custom CSS for SEO Panel Documentation */
 
+/* ── Screenshot frame ───────────────────────────────────────
+   Every `.. image::` in these docs is a real app screenshot, but
+   nothing distinguished one from a plain inline graphic - a user
+   flagged this as genuinely hard to tell apart. A consistent card
+   frame (border + padding + shadow) makes every screenshot read as
+   "a window onto the real app" at a glance, matching the card-style
+   framing already used elsewhere on this site (e.g. the AI Visibility
+   hero cards). Scoped to div.body so it never touches the hero
+   banners' own inline-styled icons/logos. */
+div.body img {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+}
+
 /* ── Sidebar container ──────────────────────────────────── */
 div.sphinxsidebar {
     width: 268px !important;

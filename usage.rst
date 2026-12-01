@@ -36,43 +36,9 @@ This guide explains, how user setup seo panel according to their requirement.
 
    user_guide/website
    user_guide/ai_visibility
-   user_guide/ai_setup
-   user_guide/ai_visibility_summary
-   user_guide/ai_perception_check
-   user_guide/ai_serp_overview
-   user_guide/ai_referral_report
-   user_guide/ai_bot_crawlers
-   user_guide/ai_manage_platforms
-   user_guide/ai_schema_generator
-   user_guide/ai_insights
-   user_guide/mcp_access
-   user_guide/scheduler_health
+   user_guide/seo_checker_tools
+   user_guide/integrations
+   user_guide/reports_logs
+   user_guide/site_administration
    user_guide/settings
-   user_guide/moz_settings
-   user_guide/google_settings
-   user_guide/dataforseo_settings
-   user_guide/seopanel_api_settings
-   user_guide/local_ai_settings
-   user_guide/mail_settings
-   user_guide/audit_log
-   user_guide/keyword
-   user_guide/report
-   user_guide/site_auditor
-   user_guide/directory
-   user_guide/rank
-   user_guide/backlink
-   user_guide/saturation
-   user_guide/webmaster-tools
-   user_guide/pagespeed-insights
-   user_guide/website-analytics
-   user_guide/social-media-checker
-   user_guide/review
-   user_guide/dashboard
-   user_guide/user
-   user_guide/seo_tools
-   user_guide/plugins_manager
-   user_guide/themes_manager
-   user_guide/proxy_manager
-   user_guide/search_engine_manager
-   user_guide/log_manager
    user_guide/my_account

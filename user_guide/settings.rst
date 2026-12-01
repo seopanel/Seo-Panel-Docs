@@ -54,10 +54,54 @@ See also
 
 Each of the other **Admin Panel => System Settings** tabs now has its own dedicated page:
 
-- :doc:`moz_settings` - Moz API token for Domain Authority, Page Authority and Spam Score
-- :doc:`google_settings` - Google API key, OAuth2 credentials, reCAPTCHA and Analytics tracking code
-- :doc:`dataforseo_settings` - DataForSEO account for Backlinks, Reviews, SERP and Search Volume
-- :doc:`seopanel_api_settings` - the free Seo Panel API (spAPI), including how to reset your key
-- :doc:`local_ai_settings` - connect a local Ollama instance for AI summary buttons
-- :doc:`mail_settings` - SMTP/SendGrid mail delivery and the test email tool
-- :doc:`audit_log` - a read-only record of security-relevant admin actions
+.. raw:: html
+
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0;">
+
+     <a href="moz_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Moz Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Moz API token for Domain Authority, Page Authority and Spam Score.</div>
+     </a>
+
+     <a href="google_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Google Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">API key, OAuth2 credentials, reCAPTCHA and Analytics tracking code.</div>
+     </a>
+
+     <a href="dataforseo_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">DataForSEO Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">DataForSEO account for Backlinks, Reviews, SERP and Search Volume.</div>
+     </a>
+
+     <a href="seopanel_api_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Seo Panel API Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">The free Seo Panel API (spAPI), including how to reset your key.</div>
+     </a>
+
+     <a href="local_ai_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Local AI Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Connect a local Ollama instance for AI summary buttons.</div>
+     </a>
+
+     <a href="mail_settings.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Mail Settings</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">SMTP/SendGrid mail delivery and the test email tool.</div>
+     </a>
+
+     <a href="audit_log.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2d9e5f; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#86efac';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #14532d; margin-bottom: 4px;">Audit Log</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">A read-only record of security-relevant admin actions.</div>
+     </a>
+
+   </div>
+
+.. toctree::
+   :hidden:
+
+   moz_settings
+   google_settings
+   dataforseo_settings
+   seopanel_api_settings
+   local_ai_settings
+   mail_settings
+   audit_log

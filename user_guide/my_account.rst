@@ -66,3 +66,8 @@ MCP Access
 Generate a personal access token for your own AI agent to query your Seo Panel data directly - see :doc:`mcp_access` for the full guide. Reached from here as **Admin Panel => My Account => MCP Access**, and also linked from the AI Visibility Summary page.
 
    .. image:: ../_static/sp_mcp_access_profile.png
+
+.. toctree::
+   :hidden:
+
+   mcp_access

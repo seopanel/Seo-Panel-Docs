@@ -16,9 +16,9 @@ Every scheduled crawl in Seo Panel - rank checking, backlinks, site auditor, and
 1) Go to **Reports => Scheduler Health** (admin-only)
 
 
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 Run history and job queue
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1) The banner at the top shows whether a run is **currently in progress**, or the status, trigger source, duration and websites processed of the **last completed run**
 
@@ -29,9 +29,9 @@ Run history and job queue
    - With the job queue on, **Job queue backlog** and **Recently failed chunks** show pending/failed work directly below
 
 
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 External ping trigger
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 For a host where you can't set up ``cron.php`` as a real system cron job, point an external cron/uptime service - or your own crontab, if you have one anywhere - at a URL that triggers a short, budget-limited cron run instead.
 

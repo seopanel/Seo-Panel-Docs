@@ -16,9 +16,9 @@ Overview
 This is separate from the general **API** (Admin Panel => API Manager, the ``SP_API_KEY``/``API_SECRET`` pair - see :doc:`../api`) - MCP Access uses its own per-user tokens, scoped to a fixed set of read-mostly tools rather than the full API surface.
 
 
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 Generate a token
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 
 1) Go to **Admin Panel => My Account => MCP Access** (also linked from the AI Visibility Summary page's Discover More panel, and from Seo Tools => AI Visibility => MCP Access - same page either way)
 
@@ -30,16 +30,16 @@ Generate a token
    - Revoke any token from the list below the moment you no longer use it; a revoked or expired token stops working immediately
 
 
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
 Connect an AI agent
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
 
 Point your MCP client at this install's MCP endpoint (``/api/mcp.php``) with the token as a Bearer credential, following whatever connection method your client uses for a remote MCP server. The connection is stateless JSON-RPC over HTTPS - no cookies, no session, just the token on every request.
 
 
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
 What your agent can do
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
 
 A connected agent is limited to seven tools, every one scoped to websites your account manages:
 
