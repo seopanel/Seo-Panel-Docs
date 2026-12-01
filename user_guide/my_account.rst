@@ -7,67 +7,49 @@
 My Account
 ~~~~~~~~~~
 
-Go to **Admin Panel => My Account** for every page on this one - **My Profile**, **Connections**, **Alerts** and **MCP Access** - all reached from the same left-menu group.
+.. raw:: html
 
-~~~~~~~~~~
-My Profile
-~~~~~~~~~~
+   <div style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #2dd4bf 100%); border-radius: 10px; padding: 26px 28px; margin: 16px 0 28px 0; box-shadow: 0 4px 18px rgba(13,148,136,0.3);">
+     <div style="color: #fff; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 8px;">Your own login, secured and connected</div>
+     <div style="color: rgba(255,255,255,0.9); font-size: 14.5px; line-height: 1.55; max-width: 720px;">Account details and password, two-factor authentication, your in-app notification inbox, the Google account Seo Panel reads Webmaster Tools/Analytics from, and a personal access token for your own AI agent - all reached from <strong>Admin Panel => My Account</strong>.</div>
+   </div>
 
-Your own account details, and the jumping-off point for editing them or turning on two-factor authentication.
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0;">
 
-1) Go to **Admin Panel => My Account => My Profile**
+     <a href="my_profile.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">① My Profile</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Your account details, and the jumping-off point for editing them. Start here.</div>
+     </a>
 
-   .. image:: ../_static/sp_my_profile.png
+     <a href="two_factor_authentication.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">Two-Factor Authentication</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">A TOTP authenticator app and backup codes on top of your password.</div>
+     </a>
 
-   - Shows your **First Name**, **User Type**, **Username**, **Email**, and (for non-admin accounts on a plan) **Keyword Limit**, **Website Limit** and **Expiry Date**
-   - **Edit My Profile** - change your username, first/last name or email, or set a new password (your **current password** is required to change the password - a hijacked or left-open session alone isn't enough)
-   - **Two-Factor Authentication** - see below
+     <a href="alerts.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">Alerts</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Your in-app notification inbox - new versions, API problems, report warnings.</div>
+     </a>
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-Two-Factor Authentication
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+     <a href="connections.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">Connections</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">Connect your Google account for Webmaster Tools, Analytics and more.</div>
+     </a>
 
-Protect your own login with a TOTP authenticator app (Google Authenticator, Authy, 1Password, etc.), on top of your password.
+     <a href="mcp_access.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-left: 4px solid #2dd4bf; border-radius: 8px; padding: 16px 18px; transition: box-shadow 0.15s, border-color 0.15s;" onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)'; this.style.borderColor='#5eead4';" onmouseout="this.style.boxShadow='none'; this.style.borderColor='#e2e8f0';">
+       <div style="font-weight: 700; font-size: 14.5px; color: #0f766e; margin-bottom: 4px;">MCP Access</div>
+       <div style="font-size: 13px; color: #475569; line-height: 1.5;">A personal access token so your own AI agent can query your Seo Panel data.</div>
+     </a>
 
-1) Go to **Admin Panel => My Account => My Profile => Two-Factor Authentication**
+   </div>
 
-   .. image:: ../_static/sp_two_factor_setup.png
-
-   - Add the **Secret key** to your authenticator app manually, or follow the **Setup link** - some apps/password managers can import directly from it
-   - Enter the 6-digit code your app shows and click **Confirm and enable**
-   - You're then shown a set of one-time-use **backup codes** - save them somewhere safe, they're shown only once and let you log in if you lose your authenticator device
-   - Once enabled, you can **Regenerate backup codes** (invalidates the old set) or **Disable** two-factor authentication (requires your current password either way)
-   - With two-factor enabled, logging in asks for the 6-digit code (or a backup code) as a second step after your password
-
-~~~~~~~~
-Alerts
-~~~~~~~~
-
-Your own in-app notification inbox - a new Seo Panel version being available, Seo Panel API connection/verification problems, and report-related warnings land here.
-
-1) Go to **Admin Panel => My Account => Alerts**
-
-   .. image:: ../_static/sp_alerts_list.png
-
-   - Filter by **Search** text, **Category** or date **Period**
-   - Click any row's **Id** to read its full message
-   - **Delete** a single alert from its row's Action dropdown, or every listed alert at once with the bottom **Delete** button
-
-~~~~~~~~~~~
-Connections
-~~~~~~~~~~~
-
-.. include:: google_connection.rst
-
-~~~~~~~~~~~~~~
-MCP Access
-~~~~~~~~~~~~~~
-
-Generate a personal access token for your own AI agent to query your Seo Panel data directly - see :doc:`mcp_access` for the full guide. Reached from here as **Admin Panel => My Account => MCP Access**, and also linked from the AI Visibility Summary page.
-
-   .. image:: ../_static/sp_mcp_access_profile.png
+All five are reached from **Admin Panel => My Account** in the left menu.
 
 .. toctree::
    :hidden:
 
+   my_profile
+   two_factor_authentication
+   alerts
+   connections
    mcp_access
