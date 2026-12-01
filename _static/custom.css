@@ -121,8 +121,27 @@ div.sphinxsidebar li.current > a:hover {
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media screen and (max-width: 875px) {
+    /* nature.css floats this left at width:100% unconditionally - with
+       no clearfix on div.document (its parent), that collapses
+       div.document to zero height around the float, so the
+       un-floated div.sphinxsidebar below (a sibling of this) renders
+       at div.document's top instead of after this element's content. */
+    div.documentwrapper {
+        float: none !important;
+        width: auto !important;
+    }
     div.sphinxsidebar {
         width: 100% !important;
+        /* basic.css's sidebar trick is float:left + margin-left:-100% -
+           it comes after div.documentwrapper in the DOM, both floated
+           left, and the negative margin pulls it back to overlap at the
+           left edge (the classic two-float sidebar-beside-content
+           layout). At 100% width that overlap covers the entire page:
+           un-floating alone isn't enough, margin-left must also be
+           reset or the negative margin still pulls it up over the
+           content that renders above it in source order. */
+        float: none !important;
+        margin-left: 0 !important;
         border-right: none;
         border-bottom: 1px solid #e2e8f0;
     }
