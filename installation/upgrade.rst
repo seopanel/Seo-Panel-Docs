@@ -73,7 +73,7 @@ Before starting the upgrade, complete these essential steps:
 
    .. code-block:: bash
 
-      php -v  # Should be PHP 7.4 or higher
+      php -v  # Should be PHP 8.1 or higher - see requirements.rst
 
 4. **Verify Disk Space**
 
@@ -183,7 +183,7 @@ Manual Upgrade Steps
       define('DB_PASSWORD', 'your_secure_password');
       define('DB_HOST', 'localhost');
 
-      # Database type (mysqli is recommended for PHP 7+)
+      # Database type - mysqli is the only supported driver (no PDO path exists in the codebase)
       define('DB_ENGINE', 'mysqli');
       ?>
 
@@ -224,15 +224,20 @@ Manual Upgrade Steps
 
    ``https://yourdomain.com/seopanel/install/upgrade.php``
 
-   .. image:: _static/sp_upgrade1.png
+   The first screen is a requirements check, same checks and PHP/GD/
+   BCMath items as the fresh installer (see :doc:`requirements`), plus
+   a live **Database Connection** check against your existing
+   ``config/sp-config.php`` credentials.
 
-   **Follow the upgrade wizard:**
+   .. image:: ../_static/sp_upgrade1.png
 
-   - The system will detect your current version
-   - Review the changes to be made
-   - Click "Proceed" to start the database upgrade
+   **Click the "Upgrade to vX.X.X" button** - there's no separate
+   "review changes" screen. One click runs every intermediate
+   ``upgrade_vX_vY.sql`` file needed to get from your installed version
+   to the current one, in a single request (can take a while across a
+   large version gap). You land straight on the completion screen:
 
-   .. image:: _static/sp_upgrade2.png
+   .. image:: ../_static/sp_upgrade2.png
 
 9. **Complete Upgrade**
 

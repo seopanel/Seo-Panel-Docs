@@ -91,19 +91,25 @@ Manual Installation Steps
 
    ``http://www.yourdomain.com/seopanel/install/``
 
-   .. image:: _static/sp_install1.png
+   This first screen checks your server against the real requirements
+   (PHP, CURL, GD, Config File/Temp Directory permissions - see
+   :doc:`requirements`) - **BCMath** is flagged separately since it's
+   only needed for Website Analytics' GA4 reporting, not a hard install
+   blocker. Click **Continue** once everything is green.
 
-6. **Complete the Setup Form**
+   .. image:: ../_static/sp_install1.png
 
-   Follow the on-screen instructions and fill in all required information:
+6. **Enter Database & Admin Email**
 
-   - Database host, name, username and password
-   - Admin language and timezone
-   - Admin credentials
+   One form covers both: your database connection details, and the
+   email address to register as the admin account. There's no
+   username/password or language/timezone field here - those come
+   later.
 
-   .. image:: _static/sp_install2.png
+   .. image:: ../_static/sp_install2.png
 
-   .. image:: _static/sp_install3.png
+   - **Database Host** / **Database Name** / **Database Username** / **Database Password** - your MySQL/MariaDB connection details
+   - **Admin Email** - used for the admin account and, if the newsletter checkbox below stays checked, for SEO Panel's own mailing list
 
    Right under **Admin Email** is a **Receive monthly newsletters**
    checkbox, checked by default. Leave it checked to be added to the SEO
@@ -113,21 +119,18 @@ Manual Installation Steps
    your email out of that ping entirely; nothing else about the
    installation is affected either way.
 
-7. **Secure the Config File**
+   Click **Install Seo Panel** to run the actual install.
 
-   After installation completes, lock down the config file:
+7. **Installation Complete**
 
-   .. code-block:: bash
+   The final screen shows your fixed, auto-created login, a reminder of
+   the two post-install security steps, and lets you pick the
+   **Default Language** and **Time Zone** used from here on (changeable
+   later under **System Settings**).
 
-      chmod 644 config/sp-config.php
+   .. image:: ../_static/sp_install3.png
 
-   Or set to ``-rw-r--r--`` via your FTP client.
-
-8. **First Login**
-
-   Access the admin panel at: ``https://yourdomain.com/seopanel/``
-
-   **Default login credentials:**
+   **Default login credentials (always this, not chosen during setup):**
 
    - Username: ``spadmin``
    - Password: ``spadmin``
@@ -136,11 +139,24 @@ Manual Installation Steps
 
       Change the default password immediately after your first login. Click your profile link (top right) to update it.
 
-9. **Configure MOZ API**
+8. **Secure the Config File**
 
-   Go to **Admin Panel → System Settings → MOZ Settings** and add your MOZ API key.
+   .. code-block:: bash
 
-   Get a free API key at: https://moz.com/help/guides/moz-api/
+      chmod 644 config/sp-config.php
+
+   Or set to ``-rw-r--r--`` via your FTP client.
+
+9. **Remove the install Directory**
+
+   Click **Login to Admin Panel** to finish, then remove ``install/`` -
+   see the Post-Installation Security Steps below.
+
+10. **Configure MOZ API**
+
+    Go to **Admin Panel → System Settings → MOZ Settings** and add your MOZ API key.
+
+    Get a free API key at: https://moz.com/help/guides/moz-api/
 
 
 Post-Installation Security Steps

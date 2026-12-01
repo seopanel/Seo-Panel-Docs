@@ -1,7 +1,7 @@
 .. title:: SEO Panel System Requirements | PHP, MySQL & Server Specifications
 
 .. meta::
-   :description: SEO Panel requires PHP 7.4 or higher, MySQL 5.7+ or MariaDB 10.3+, Apache or Nginx web server, and CURL, mysqli and mbstring PHP extensions.
+   :description: SEO Panel requires PHP 8.1 or higher, MySQL or MariaDB with the mysqli extension, Apache or Nginx web server, and CURL, GD and mbstring PHP extensions.
 
 System Requirements
 ===================
@@ -29,19 +29,28 @@ System Requirements
      </a>
    </div>
 
-1. **PHP** version *>= 7.4* (PHP 8.0, 8.1, 8.2, 8.3 supported)
-
-   - Recommended: PHP 8.1 or higher for better performance and security
+1. **PHP** version *>= 8.1* - the installer's own requirements check
+   (:doc:`install`) blocks anything older. PHP 8.1 is the real floor: it's
+   the version where ``mysqli``'s default error-reporting behaviour
+   changed, and the database layer codes around that cutover specifically.
+   PHP 7.4/8.0 are **not** supported despite older guides suggesting
+   otherwise.
 
 2. **Database Support**
 
-   - MySQL *>= 5.7* or MariaDB *>= 10.3*
-   - MySQL 8.0+ or MariaDB 10.5+ recommended
+   - MySQL or MariaDB, with the **mysqli** PHP extension - the installer only
+     checks that ``mysqli_query`` exists, not a specific server version
+   - **PDO MySQL is not used anywhere in the codebase** - mysqli is the
+     only supported database driver, despite what some older guides claim
+   - MySQL 5.7+/MariaDB 10.3+ is a reasonable practical minimum, just not one
+     the installer itself enforces
 
 3. **PHP Extensions Required**
 
    - **CURL** - For making HTTP requests, Ref: http://php.net/manual/en/curl.setup.php
-   - **mysqli** or **PDO MySQL** - For database connectivity
+   - **mysqli** - For database connectivity (see above - the only supported driver)
+   - **GD** - Checked by the installer itself; powers report graphs (pChart), the login CAPTCHA, and images embedded in generated PDFs
+   - **BCMath** - Not checked as a hard install blocker, but required for Website Analytics' GA4 reporting (the bundled Google Analytics Data API client calls ``bccomp()`` directly) - without it, GA4 reports/quick-checks fail with no visible error unless debug mode is on
    - **JSON** - For data processing (usually enabled by default)
    - **mbstring** - For multibyte string handling
    - **OpenSSL** - For secure connections
