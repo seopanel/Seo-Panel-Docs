@@ -111,18 +111,18 @@ Detailed Position Reports
 Detailed Position Reports shows one keyword's rank history over time for every URL in the campaign. Filter by **Campaign**, **Keyword**, **URL**, **Period** and **Search Engine**.
 
 .. image:: ../_static/sp_brc_detailed_reports.png
-   :alt: Bulk Keyword Rank Checker Detailed Position Reports filter form
+   :alt: Bulk Keyword Rank Checker Detailed Position Reports with a day-by-day rank history
 
-Results are grouped by date, with one row per URL showing its **Rank** for that day (colour-coded by position, or a **Fail** badge if the crawl failed) and whether the page was actually **Link Found** on the SERP.
+Results are grouped by date, with one row per URL showing its **Rank** for that day (colour-coded by position, with a green up/down arrow against the previous check, or a **Fail** badge if the crawl failed) and the actual URL that was **Link Found** on the SERP.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 Graphical Position Reports
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Graphical Position Reports renders ranking trend charts over time for each keyword and URL combination, using the same **Campaign**, **Keyword**, **URL**, **Period** and **Search Engine** filters as Detailed Position Reports. Visualise position movement, identify trends, and spot drops or improvements at a glance.
+Graphical Position Reports renders a ranking trend line over time for a keyword/URL/search engine combination, using the same **Campaign**, **Keyword**, **URL**, **Period** and **Search Engine** filters as Detailed Position Reports. The Y axis runs inverted (0 at the top) so a rising line always means an improving rank - spot drops or improvements at a glance.
 
 .. image:: ../_static/sp_brc_graphical_reports.png
-   :alt: Bulk Keyword Rank Checker Graphical Position Reports filter form
+   :alt: Bulk Keyword Rank Checker Graphical Position Reports trend line chart
 
 ~~~~~~~~~~~~~~~~
 Generate Reports
