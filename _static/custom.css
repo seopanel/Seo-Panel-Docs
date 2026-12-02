@@ -1,5 +1,71 @@
 /* Custom CSS for SEO Panel Documentation */
 
+/* ── Headings ───────────────────────────────────────────────
+   nature.css (the base Sphinx theme) paints every heading level with
+   a flat pastel-blue background bar (#BED4EB/#C8D5E3/#D8DEE3) and a
+   red headerlink pilcrow - a dated look a user flagged directly next
+   to this site's modern gradient-hero sections. Replaced with plain
+   text + a bottom rule, in the same green brand already used for the
+   sidebar's active state and every hero banner's base tone, so page
+   structure still reads clearly without a heavy fill repeated at
+   every single subsection down the page. */
+div.body h1,
+div.body h2,
+div.body h3,
+div.body h4,
+div.body h5,
+div.body h6 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: none;
+    font-weight: 700;
+    color: #14532d;
+    text-shadow: none;
+}
+
+div.body h1 {
+    font-size: 30px;
+    margin: 0 0 20px 0;
+    padding: 0 0 14px 0;
+    border-bottom: 3px solid #2d9e5f;
+    color: #0f172a;
+}
+
+div.body h2 {
+    font-size: 21px;
+    margin: 36px 0 16px 0;
+    padding: 0 0 10px 0;
+    border-bottom: 2px solid #dcfce7;
+}
+
+div.body h3 {
+    font-size: 17px;
+    margin: 26px 0 10px 0;
+    padding: 0;
+    color: #1e293b;
+}
+
+div.body h4,
+div.body h5,
+div.body h6 {
+    font-size: 15px;
+    margin: 20px 0 8px 0;
+    padding: 0;
+    color: #334155;
+    font-weight: 600;
+}
+
+a.headerlink {
+    color: #cbd5e1;
+    font-size: 0.8em;
+    padding: 0 4px;
+    text-decoration: none;
+}
+
+a.headerlink:hover {
+    background: none;
+    color: #2d9e5f;
+}
+
 /* ── Screenshot frame ───────────────────────────────────────
    Every `.. image::` in these docs is a real app screenshot, but
    nothing distinguished one from a plain inline graphic - a user
