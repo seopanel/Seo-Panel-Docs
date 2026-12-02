@@ -33,7 +33,10 @@ Simple Theme
 
 Simple is a minimal SEO Panel theme focused on clarity and usability. It strips away decoration in favour of a clean, uncluttered layout that lets you focus on your SEO data and tools without visual distraction. It is lightweight and fast-loading.
 
-**Colour scheme:** Neutral greys and whites with minimal colour accents.
+.. image:: ../_static/sp_theme_simple_dashboard.png
+   :alt: Simple Theme dashboard with its plain navy top navigation bar
+
+**Colour scheme:** A plain navy top navigation bar over a white content area, with the same blue section headers and tabs as Classic - the difference from Classic is mainly the simpler navbar and the absence of Classic's red accents, not a fully neutral grey palette.
 
 **Best for:** Users who prefer a distraction-free interface or who run SEO Panel on lower-powered servers where minimal CSS overhead matters.
 

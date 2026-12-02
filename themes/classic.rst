@@ -21,7 +21,7 @@ Classic Theme
            <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">v1.0.0</span>
            <span style="background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">Free</span>
          </div>
-         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">The <strong style="color:#fff;">default SEO Panel theme</strong> — clean blue &amp; white layout, ships with every installation.</div>
+         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">The <strong style="color:#fff;">default SEO Panel theme</strong> — dark charcoal nav with red accents, ships with every installation.</div>
        </div>
      </div>
      <a href="https://www.seopanel.org/theme/l/1/classic/" target="_blank"
@@ -31,9 +31,12 @@ Classic Theme
      </a>
    </div>
 
-Classic is the original SEO Panel theme that ships with every installation. It uses a clean blue and white colour scheme with a straightforward layout that puts all tools and data front and centre. It is lightweight, fully tested with every SEO Panel update, and compatible with all plugins.
+Classic is the original SEO Panel theme that ships with every installation. It uses a dark charcoal top navigation bar with a red accent logo over a clean white content area, with blue used for section headers, tabs and data widgets. It is lightweight, fully tested with every SEO Panel update, and compatible with all plugins.
 
-**Colour scheme:** Blue navigation and headers, white content area, grey accents.
+.. image:: ../_static/sp_theme_classic_dashboard.png
+   :alt: Classic Theme dashboard with its dark top navigation bar and blue section headers
+
+**Colour scheme:** Dark charcoal navigation bar with a red accent, blue section headers and tabs, white content area.
 
 **Best for:** Users who prefer a minimal, familiar interface and maximum compatibility.
 
