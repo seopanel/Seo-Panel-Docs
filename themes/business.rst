@@ -18,10 +18,10 @@ Business Theme
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
            <span style="color: #fff; font-size: 16px; font-weight: 700; line-height: 1;">Business Theme</span>
-           <span style="background: rgba(212,175,55,0.25); color: #f4d03f; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5; border: 1px solid rgba(212,175,55,0.4);">v6.0.0</span>
+           <span style="background: rgba(212,175,55,0.25); color: #f4d03f; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5; border: 1px solid rgba(212,175,55,0.4);">v7.0.0</span>
            <span style="background: rgba(255,255,255,0.1); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">Premium</span>
          </div>
-         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Enterprise-level aesthetics — <strong style="color:#f4d03f;">navy &amp; gold</strong> with 10 custom SVGs, animations &amp; WCAG AA contrast.</div>
+         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Enterprise-level aesthetics — <strong style="color:#f4d03f;">navy &amp; gold</strong> with 26 custom SVGs, animations &amp; WCAG AA contrast.</div>
        </div>
      </div>
      <a href="https://www.seopanel.org/theme/l/157/business-theme/" target="_blank"
@@ -31,16 +31,19 @@ Business Theme
      </a>
    </div>
 
-Business Theme transforms SEO Panel into a polished, enterprise-grade interface with a deep navy and gold colour scheme. It ships with 10 original SVG graphics, 3 custom CSS animations, 25+ gradient combinations, and enhanced styling across every UI component — from tables and buttons to alerts, forms and section headers.
+Business Theme transforms SEO Panel into a polished, enterprise-grade interface with a deep navy and gold colour scheme. It ships with 26 original SVG graphics, 14 custom CSS keyframe animations, over 100 gradient declarations, and enhanced styling across every UI component — from tables and buttons to alerts, forms and section headers.
+
+.. note::
+   The theme's own bundled docs (``FEATURES.md``) still quote earlier figures (10 SVGs, 3 animations) from before it grew to its current size - the numbers above are measured directly from the shipped ``screen.css`` and ``images/`` folder in v7.0.0, not from that file.
 
 .. image:: ../_static/sp_theme_business_dashboard.png
    :alt: Business Theme dashboard view showing navy and gold colour scheme with animated components
 
 .. image:: ../_static/sp_theme_business_seotools.png
-   :alt: Business Theme SEO Tools section with gold-accented tables and enhanced UI elements
+   :alt: Business Theme AI Visibility tool page with gold icon accents and coloured stat cards
 
 .. image:: ../_static/sp_theme_business_settings.png
-   :alt: Business Theme Settings page showing styled forms with gold focus states
+   :alt: Business Theme Website Manager under Settings, showing the navy sidebar and gold-accented table
 
 **Author:** SEO Panel Team
 
@@ -54,18 +57,15 @@ Business Theme transforms SEO Panel into a polished, enterprise-grade interface 
 Key Features
 ~~~~~~~~~~~~
 
-**Custom SVG Graphics Package (10 files)**
+**Custom SVG Graphics Package (26 files)**
 
-- **Professional Logo** — shield-style design with navy gradient, gold "S" lettermark and "BUSINESS" badge
-- **Hero Pattern Background** — geometric grid with dot matrix, decorative hexagons and diagonal gold accent lines
-- **Animated Button Icons** — arrow with gold gradient that slides right on hover
-- **Dashboard Menu Icon** — 4-grid layout with gold gradient
-- **Analytics Menu Icon** — bar chart with trend line overlay
-- **Settings Menu Icon** — professional gear with 8-spoke gold gradient
-- **Corner Accent** — triangular gold gradient for card corners
-- **Card Accent Bar** — navy-to-gold-to-navy horizontal gradient stripe
-- **Success Badge** — green circular badge with white checkmark for success alerts
-- **Error Badge** — red circular badge with white X for error alerts
+- **Branding & Identity (1)** — the shield-style logo with navy gradient, gold "S" lettermark and "BUSINESS" badge
+- **Background Patterns (3)** — hero geometric/dot-matrix pattern, an abstract login-page background, and a subtle tileable dot pattern
+- **Action Icons (11)** — search, export, add, edit, delete, report, share, print, email, chart and ranking icons, each auto-added to the matching button class (e.g. ``.btn-search``, ``.btn-delete``)
+- **Menu Icons (3)** — Dashboard (4-grid), Analytics (bar chart) and Settings (8-spoke gear)
+- **Status Badges (2)** — green success checkmark and red error X, auto-displayed in alert boxes
+- **Authentication Graphics (2)** — a login-page shield icon and a registration-page badge
+- **Decorative Elements (4)** — card corner accents, a navy-gold-navy card header accent bar, the animated button arrow, and a section-divider graphic
 
 **Enhanced UI Components**
 
@@ -79,11 +79,15 @@ Key Features
 - **Pagination** — card-style with gold hover states
 - **Info Boxes** — enhanced borders, depth shadows and bottom accent
 
-**Animations (3 custom keyframes)**
+**Animations (14 custom keyframes)**
 
-- ``slideArrow`` — button arrow slides right on hover
 - ``shimmer`` — progress bar sweep effect
-- ``glowPulse`` — gold glow on focused form elements
+- ``pulse``, ``iconPulse``, ``icon-pulse``, ``badgePulse`` — various pulsing highlights on icons and badges
+- ``fadeIn``, ``menuFadeIn`` — fade-in transitions
+- ``slideDown``, ``navbarSlideDown``, ``footerSlideUp`` — slide-in/out transitions for the navbar and footer
+- ``chevronBounce``, ``chartBounce`` — small bounce effects on chevrons and chart elements
+- ``flashGlow`` — a brief glow flash
+- ``icon-spin`` — a spinning icon (e.g. for loading states)
 
 **Accessibility**
 
@@ -104,19 +108,19 @@ Theme Statistics
 
    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 24px 0;">
      <div style="background: #1a1a2e; color: #fff; border: 1px solid #d4af37; border-radius: 8px; padding: 16px; text-align: center;">
-       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">5,192</div>
+       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">5,252</div>
        <div style="font-size: 12px; color: #aaa; margin-top: 4px;">CSS Lines</div>
      </div>
      <div style="background: #1a1a2e; color: #fff; border: 1px solid #d4af37; border-radius: 8px; padding: 16px; text-align: center;">
-       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">10</div>
+       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">26</div>
        <div style="font-size: 12px; color: #aaa; margin-top: 4px;">Custom SVG Files</div>
      </div>
      <div style="background: #1a1a2e; color: #fff; border: 1px solid #d4af37; border-radius: 8px; padding: 16px; text-align: center;">
-       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">25+</div>
+       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">100+</div>
        <div style="font-size: 12px; color: #aaa; margin-top: 4px;">Gradients</div>
      </div>
      <div style="background: #1a1a2e; color: #fff; border: 1px solid #d4af37; border-radius: 8px; padding: 16px; text-align: center;">
-       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">3</div>
+       <div style="font-size: 28px; font-weight: 700; color: #f4d03f;">14</div>
        <div style="font-size: 12px; color: #aaa; margin-top: 4px;">CSS Animations</div>
      </div>
      <div style="background: #1a1a2e; color: #fff; border: 1px solid #d4af37; border-radius: 8px; padding: 16px; text-align: center;">
@@ -131,7 +135,7 @@ How to Install
 
 1. Purchase and download the Business Theme zip from `seopanel.org <https://www.seopanel.org/theme/l/157/business-theme/>`_
 2. Log in to SEO Panel and go to **Admin Panel → Themes Manager**
-3. Click **Install New Theme**
+3. Click **Upload Theme**
 4. Upload the downloaded zip file
 5. Once installed, click **Activate** to apply the theme
 
