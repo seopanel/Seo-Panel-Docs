@@ -143,7 +143,7 @@ Submission Reports
 .. image:: ../_static/sp_as_reports.png
    :alt: Article Submitter Submission Reports filters for project, article, website and period
 
-Submission Reports shows the outcome of each article submission. Filter by **Project**, **Article**, **Website** and **Period** (date range) - there's no status filter. Each row shows the **Article**, **Website**, a **Submit Log**, **Status**, a **Reference** (e.g. the published post's URL/ID) and when it was **Updated**.
+Submission Reports shows the outcome of each article submission. Filter by **Project**, **Article**, **Website** and **Period** (date range) - there's no status filter. Each row shows the **Article**, **Website**, a **Submit Log**, **Status**, a **Reference** (e.g. the published post's URL) and when it was **Updated**, with a **Delete** action to remove that report entry.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 Article Directory Manager
