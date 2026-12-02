@@ -52,7 +52,10 @@ Campaign Manager
 
 Campaigns group your newsletters by website. Each campaign is linked to one website and can have multiple newsletters and email identities assigned to it.
 
-The list shows each campaign with its website, newsletter count (total and active), and assigned email identities.
+.. image:: ../_static/sp_nl_campaign.png
+   :alt: Newsletter Plugin Campaign Manager listing campaigns with website, newsletters and email identities
+
+The list shows each campaign with its website, newsletter count, assigned email identities, and status.
 
 **Creating a New Campaign**
 
@@ -91,6 +94,9 @@ The plugin supports 14 sending providers:
 
 **Creating a New Identity**
 
+.. image:: ../_static/sp_nl_new_identity.png
+   :alt: Newsletter Plugin New Identity form with provider, API and SMTP fields
+
 1. Click **New Identity**
 2. Enter the **Identity Name** (internal label)
 3. Enter the **From Name** shown to recipients
@@ -120,23 +126,31 @@ Newsletter Manager
 
 Newsletter Manager is where individual newsletter editions are created. Each newsletter belongs to a campaign and targets one or more email lists.
 
+.. image:: ../_static/sp_nl_newsletter_manager.png
+   :alt: Newsletter Plugin Newsletter Manager listing newsletters with subscriber count, dates, cron and status
+
 The list shows each newsletter with its campaign, subscriber count, start date, end date, cron status and active status.
 
 **Creating a New Newsletter**
+
+.. image:: ../_static/sp_nl_new_newsletter.png
+   :alt: Newsletter Plugin New Newsletter form with content, email list, verification filter and tracking options
 
 1. Click **New Newsletter**
 2. Select the **Campaign**
 3. Enter the newsletter **Name** (internal label)
 4. Enter the email **Subject**
 5. Check **Enable HTML Mail** to use the rich TinyMCE editor for HTML content
-6. Write the **Content** — supports images, links, tables and full formatting
+6. Write the **Content** — supports images, links, tables and full formatting; use ``[name]`` and ``[email]`` placeholders to personalise each copy with the subscriber's own name and address
 7. Select one or more **Email Lists** to send to
-8. Set the **Email Verification Filter** — choose which verification statuses to include (All, Valid, Risky, CatchAll, Unknown) or exclude unverified addresses
-9. Set the **Start Date** (``YYYY-MM-DD``)
-10. Set the **End Date** (``YYYY-MM-DD``)
-11. Check **Enable Clicks Tracking** to track link clicks in the newsletter
+8. Set the **Email Verification Filter** — choose which verification statuses to include (All, Valid, Risky, CatchAll, Unknown)
+9. Set the **Start Date** (``YYYY-MM-DD``) — the newsletter won't send before this date
+10. Set the **End Date** (``YYYY-MM-DD``) — the newsletter won't send after this date
+11. Check **Enable Clicks Tracking** to track link clicks in the newsletter (note: this won't work if SEO Panel is installed on a local machine with no public URL)
 12. Check **Enable Email Open Tracking** to track email opens
-13. Click **Proceed** to save
+13. Check **Enable Unsubscribe Option** to include an unsubscribe link (on by default)
+14. Check **Add to Cron Job** to include this newsletter in the automated cron run — this is what drives the list's **Cron** column
+15. Click **Proceed** to save
 
 **Newsletter Actions**
 
@@ -158,10 +172,13 @@ Newsletter Reports provides full visibility into campaign performance. Filter by
 
 **Report Type Tabs**
 
-- **Email Reports** – Per-email delivery log showing each recipient address, send time and status (Sent, Failed, Bounced, etc.)
+- **Report Summary** – Stat cards for the selected newsletter (Total subscribers, Sent, Success, Failed, Opened, Clicked, each with its own rate), delivery/engagement donut and bar charts, and a **Verification Status Performance** table breaking down sent/success/failed/open rate/click rate by each verification status (Valid, Risky, Unknown, etc.) - click a status's Sent count to jump to its emails in Email Reports
 - **Daily Reports** – Day-by-day breakdown of emails sent, opens and clicks
 - **Graphical Reports** – Visual charts of delivery trends, open rates and click rates
-- **Report Summary** – Aggregated totals for the selected newsletter including total sent, opens, unique opens, clicks and unique clicks
+- **Email Reports** – Per-email delivery log showing each recipient address, send time and status (Sent, Failed, Bounced, etc.)
+
+.. image:: ../_static/sp_nl_report_verification.png
+   :alt: Newsletter Reports' Verification Status Performance table breaking down results by verification status
 
 ~~~~~~~~~~~~~~~~~~
 Email List Manager
@@ -197,15 +214,21 @@ Email List Manager organises your subscribers into named lists. Each list entry 
 Email Manager
 ~~~~~~~~~~~~~~
 
-Email Manager shows the individual email addresses inside a selected list. You can filter by subscribed, unsubscribed, inactive, or verification result status directly from the Email List Manager badges.
+Email Manager shows the individual email addresses inside a selected list. You can filter by email, name, source, subscribed, status, verified or verification result - directly from the Email List Manager badges, or using the filters on this page.
 
-Each address entry shows the name (if provided), subscription status, verification result and the date added. Individual addresses can be edited or deleted from the action dropdown.
+.. image:: ../_static/sp_nl_email_manager.png
+   :alt: Newsletter Plugin Email Manager listing individual addresses with subscribed, source, status and verification columns
+
+Each address entry shows its name (if provided), subscribed status, source (e.g. ``manual``), active status, verified status and verification result. Select one or more addresses with the checkboxes to **Subscribe**, **Unsubscribe**, **Activate**, **Inactivate** or **Delete** them in bulk, or use a single row's own action dropdown to **Edit** or **Delete** it.
 
 ~~~~~~~~~~~~~
 Import Emails
 ~~~~~~~~~~~~~
 
 Import Emails lets you bulk-add subscribers into any email list from a text input or a CSV file.
+
+.. image:: ../_static/sp_nl_import_emails.png
+   :alt: Newsletter Plugin Import Emails form with text and CSV upload options
 
 **Importing via text**
 
@@ -222,7 +245,7 @@ Paste email addresses into the **Email Addresses** field, one per line. If you h
 
 Upload a ``.csv`` file using the **Email Addresses CSV File** field. Click **Sample CSV File** to download the correct format.
 
-After selecting the **Email List** and supplying the data, click **Proceed** to import. An import summary reports the count of **Valid**, **Invalid** and **Duplicate** addresses processed.
+After selecting the **Email List** and supplying the data, click **Proceed** to import. An import summary reports the count of **Total**, **Valid**, **Existing** (already in the list) and **Invalid** addresses processed.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 Email Verification Center
@@ -253,10 +276,14 @@ Each address is classified as one of:
 .. image:: ../_static/sp_nl_list_verification.png
    :alt: Email List verification result counts showing Valid, Invalid, Risky, CatchAll and Unknown badges
 
-.. image:: ../_static/sp_nl_report_verification.png
-   :alt: Email Verification performance report showing verification statistics and result breakdown
+After verification, the result for each address is saved and appears in the Email List Manager badges, and in Newsletter Reports' **Verification Status Performance** table above. Use the **Email Verification Filter** in the Newsletter Manager to target only the addresses with verification results you trust.
 
-After verification, the result for each address is saved and appears in the Email List Manager badges. Use the **Email Verification Filter** in the Newsletter Manager to target only the addresses with verification results you trust.
+**Mark Engaged Emails as Valid**
+
+A second tool on the same page finds subscribers who have **opened or clicked** a selected newsletter but aren't yet verified as Valid, and marks them Valid in one click - real engagement is strong evidence the address is deliverable, without spending a verification API call on it.
+
+1. Select the **Email List**
+2. Click **Mark Engaged as Valid**
 
 ~~~~~~~~~~~~~~~~~~~~~~~
 Generate Subscribe Code
@@ -274,26 +301,25 @@ Generate Subscribe Code creates an embeddable subscribe form that you can add to
 3. Enter a **Source** tag to identify where subscribers came from (e.g. ``website``, ``blog``, ``landing-page``)
 4. Set the form **Width** in pixels (default: 500)
 5. Set the form **Height** in pixels (default: 230)
-6. Click **Generate**
+6. Set the **Background Colour Code** — a hex code or colour name (default: ``#FFFFFF``)
+7. Click **Proceed**
 
 The output provides:
 
-- An **iframe embed code** to paste into any HTML page
-- A direct **subscribe form URL** for linking or testing
+- An **iframe embed code** to copy and paste into any HTML page
+- A **live preview** showing exactly how the subscribe form will look
 
 ~~~~~~~~~~~~
 Cron Command
 ~~~~~~~~~~~~
 
-The Cron Command section (admin only) provides the command to automate newsletter delivery. Add the command to your server's crontab to send scheduled newsletters without manual intervention.
+The Cron Command section (admin only) provides the command to automate newsletter delivery - only newsletters with **Add to Cron Job** enabled (see Newsletter Manager above) are picked up by it. Add the command to your server's crontab to send scheduled newsletters without manual intervention.
 
-Access it via **Admin Panel → Newsletter Plugin → Cron Command** to get the exact path pre-filled for your installation.
-
-A typical daily cron entry looks like:
+Access it via **Admin Panel → Newsletter Plugin → Cron Command** to get the exact path pre-filled for your installation. The default schedule runs every 5 minutes:
 
 .. code-block:: bash
 
-   0 * * * * php /path/to/seopanel/plugins/newsletter/cron.php
+   */5 * * * * php /path/to/seopanel/plugins/newsletter/newslettercron.php
 
 Adjust the schedule pattern to match how frequently you want newsletters to be dispatched.
 
@@ -302,6 +328,9 @@ Plugin Settings
 ~~~~~~~~~~~~~~~
 
 Plugin Settings (admin only) controls user access and content configuration.
+
+.. image:: ../_static/sp_nl_plugin_settings.png
+   :alt: Newsletter Plugin Settings
 
 Available settings:
 
