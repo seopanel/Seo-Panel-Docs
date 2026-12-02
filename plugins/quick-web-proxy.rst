@@ -43,23 +43,32 @@ The plugin menu provides the following sections:
 Web Proxy
 ~~~~~~~~~
 
-The Web Proxy section is the main browsing interface. Select a proxy server, enter a URL and click **Proceed** to load the page through the chosen proxy.
+.. image:: ../_static/sp_qwp_webproxy.png
+   :alt: Quick Web Proxy browsing form with server, View As and URL fields
+
+The Web Proxy section is the main browsing interface. Select a proxy server, optionally spoof the User-Agent, enter a URL and click **Proceed** to load the page through the chosen proxy.
 
 **To browse via proxy:**
 
-1. Select the **Server** from the dropdown — this lists all configured proxy servers plus the option to use your web hosting server directly
-2. Enter the target **URL** to load
-3. Click **Proceed**
+1. Select the **Server** from the dropdown — this lists all configured proxy servers plus the option to use your web hosting server directly (if neither is available, a notice links straight to the Settings toggle below or to Proxy Manager)
+2. Optionally pick a **View As** option - **Default**, **Mobile (iPhone Safari)**, **Googlebot** or **Bingbot** - to send a different User-Agent to the target site for that one request only
+3. Enter the target **URL** to load (previously-browsed URLs are offered as autocomplete suggestions)
+4. Click **Proceed**, then confirm the action in the dialog that appears
 
-The page loads inside the content area, routed through the selected proxy. This is useful for:
+The proxied page opens in a **new browser tab**, not inline inside the content area. This is useful for:
 
-- Checking how a site appears from a different geographic location
+- Checking how a site appears from a different geographic location, device or crawler
 - Bypassing IP blocks or geo-restrictions when crawling
 - Testing website accessibility without exposing your real IP
+
+If SEO Panel's **Local AI** feature (Settings → Local AI) is enabled, a **Summarize with AI** button also appears next to Proceed - it sends the loaded page's own text to your on-premise Ollama model and shows a summary inline, without sending anything to a third party.
 
 ~~~~~~~
 Reports
 ~~~~~~~
+
+.. image:: ../_static/sp_qwp_reports.png
+   :alt: Quick Web Proxy Reports showing SEO Panel's shared Crawl Log Manager
 
 The Reports section (admin only) shows a log of all web proxy requests made through the plugin, linking to the standard SEO Panel crawl log filtered by proxy activity.
 
@@ -67,13 +76,16 @@ The Reports section (admin only) shows a log of all web proxy requests made thro
 Settings
 ~~~~~~~~
 
+.. image:: ../_static/sp_qwp_settings.png
+   :alt: Quick Web Proxy Plugin Settings with access and blocked-URL fields
+
 Plugin Settings (admin only) controls access and server behaviour.
 
 Available settings:
 
 - **Allow user to access the web proxy** – When enabled, non-admin users can use the Web Proxy section
 - **Allow web server to act as a proxy** – When enabled, your own hosting server is available as a proxy option in addition to any external proxies configured in SEO Panel's Proxy Manager
-- **Blocked Urls In Proxy** – Comma-separated list of URLs (or partial matches) to refuse browsing to through this proxy, regardless of which server is selected
+- **Blocked Urls In Web Proxy** – Comma-separated list of URLs to block in the web proxy, regardless of which server is selected
 
 To update settings, change the values and click **Proceed**.
 
