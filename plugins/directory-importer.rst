@@ -18,7 +18,7 @@ Directory Importer
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
            <span style="color: #fff; font-size: 16px; font-weight: 700; line-height: 1;">Directory Importer Plugin</span>
-           <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">v1.3.2</span>
+           <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">v2.0.0</span>
          </div>
          <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Import new directories into SEO Panel's submission tool &mdash; expand your <strong style="color:#fff;">link building database</strong> instantly.</div>
        </div>
@@ -44,10 +44,15 @@ The plugin menu provides the following sections:
 Directory Manager
 ~~~~~~~~~~~~~~~~~~
 
-Directory Manager lists all directories available in SEO Panel for submission. Filter the list by:
+Directory Manager lists all directories available in SEO Panel for submission.
+
+.. image:: ../_static/sp_di_directory_manager.png
+   :alt: Directory Importer's Directory Manager listing directories with PR, captcha, language, type and status
+
+Filter the list by:
 
 - **Directory** – Name/URL keyword search
-- **Status** – Working, Not Working, Not Checked, etc.
+- **Status** – Active or Inactive
 - **Captcha** – Yes / No (whether the directory uses a captcha)
 - **Google PageRank** – Filter by PR level (0–10)
 - **Language** – Filter by directory language
@@ -55,13 +60,13 @@ Directory Manager lists all directories available in SEO Panel for submission. F
 Each directory entry shows:
 
 - **ID** – Internal identifier
-- **Website** – The directory's submit URL (clickable, opens in a new tab)
+- **Website** – The directory's submit URL (clickable, opens the real directory site in a new tab)
 - **PR** – Google PageRank
 - **Captcha** – Whether the directory uses captcha
 - **Language** – Directory language
-- **Type** – Link type (Free, Paid, Reciprocal, Featured) — changeable via the inline dropdown
+- **Type** – Link type (Normal, Free or Reciprocal) — changeable via the inline dropdown
 - **Script** – The submission script type used
-- **Status** – Current live status (Working / Not Working / Not Checked)
+- **Status** – Active or Inactive
 
 **Directory Actions**
 
@@ -71,11 +76,14 @@ Each directory entry shows:
 
 **Editing a Directory**
 
-Click any directory name or select **Edit** from the action dropdown to open the edit form:
+Select **Edit** from the action dropdown to open the edit form (the directory name itself is a link to the real directory site, not to this form):
+
+.. image:: ../_static/sp_di_edit_directory.png
+   :alt: Directory Importer's Edit Directory form with Advanced Fields expanded
 
 - **Directory Script Type** – The submission script template (e.g. PHPLink, Skalinks, Aardvark, etc.)
 - **Language** – The directory's language
-- **Link Type** – Free / Reciprocal / Featured / Paid
+- **Link Type** – Normal, Free or Reciprocal
 - **Directory Submit URL** – The full URL of the directory's submission page
 - **Advanced Fields** – Script-specific fields (shown via **Show Advanced Fields**) such as column mappings, extra values and captcha configuration
 
@@ -85,11 +93,14 @@ Import Directories
 
 Import Directories lets you add new web directories to SEO Panel in bulk by pasting their submission URLs.
 
+.. image:: ../_static/sp_di_import_directories.png
+   :alt: Directory Importer's Import Directories form
+
 **To import directories:**
 
 1. Select the **Directory Script Type** — the submission script the directories use (e.g. PHPLink, Skalinks)
 2. Select the **Language** of the directories
-3. Select the **Link Type** — Free, Reciprocal, Featured or Paid
+3. Select the **Link Type** — Normal, Free or Reciprocal
 4. Check **Check Google PageRank** to fetch the PR of each directory during import (optional)
 5. Check **Check Directory Status** to immediately verify each directory is live after import (optional)
 6. Paste the directory **URLs** into the text area, separated by commas
@@ -107,6 +118,9 @@ Check Status
 
 The Check Status section lets you run a bulk status verification across your existing directories. This confirms which directories are still live and updates their status in the Directory Manager.
 
+.. image:: ../_static/sp_di_check_status.png
+   :alt: Directory Importer's Check Status bulk verification form
+
 **Filters before running:**
 
 - **Status** – Limit the check to directories with a particular current status
@@ -121,7 +135,21 @@ Click **Proceed** to start. The check runs progressively in the background — t
 Cron Command
 ~~~~~~~~~~~~
 
-The Cron Command section (admin only) provides the server command to automate directory status checking on a schedule. Access via **Admin Panel → Directory Importer → Cron Command** for the pre-filled command for your installation.
+The Cron Command section (admin only) provides two separate server commands, both pre-filled for your installation - access via **Admin Panel → Directory Importer → Cron Command**:
+
+- Checking the status of directories themselves, once a month:
+
+  .. code-block:: bash
+
+     0 0 1 * * php /path/to/seopanel/plugins/directoryimporter/dircheckercron.php
+
+- Checking the status of your own submissions to those directories, twice a month:
+
+  .. code-block:: bash
+
+     0 0 1,15 * * php /path/to/seopanel/plugins/directoryimporter/dirsubmitcheckercron.php
+
+Replace ``/path/to/seopanel`` with your actual installation path.
 
 ~~~~~~~~~~~~~~~
 Plugin Settings
