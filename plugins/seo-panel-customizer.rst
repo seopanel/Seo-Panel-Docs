@@ -196,7 +196,7 @@ Style Manager
 
 Style Manager lets you inject custom **CSS** or **JavaScript** into any installed SEO Panel theme — useful for visual tweaks, branding overrides or adding third-party widgets without modifying theme files.
 
-.. image:: ../_static/sp_c4.png
+.. image:: ../_static/sp_customizer_style_manager.png
    :alt: SEO Panel Customizer Style Manager showing custom CSS and JavaScript entries
 
 The style list can be filtered by **Theme** and **Type** (CSS or JS).
