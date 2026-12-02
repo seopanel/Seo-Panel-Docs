@@ -20,7 +20,7 @@ Yandex Search Engine Package
            <span style="color: #fff; font-size: 16px; font-weight: 700; line-height: 1;">Yandex Search Engine Package</span>
            <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">SQL Package</span>
          </div>
-         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Add <strong style="color:#fff;">Yandex (www.yandex.ru)</strong> to SEO Panel — track keyword rankings in Russia &amp; Eastern Europe.</div>
+         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Add <strong style="color:#fff;">Yandex (yandex.ru)</strong> to SEO Panel — track keyword rankings in Russia &amp; Eastern Europe.</div>
        </div>
      </div>
      <a href="https://www.seopanel.org/plugin/l/8/yandex-search-engine-package/" target="_blank"
@@ -30,7 +30,7 @@ Yandex Search Engine Package
      </a>
    </div>
 
-The Yandex Search Engine Package is a downloadable SQL data file that adds **Yandex** (``www.yandex.ru``) to SEO Panel's search engine list. Once imported, you can track keyword rankings in Russia's dominant search engine — which holds approximately 60% of the Russian search market — using all of SEO Panel's rank tracking tools.
+The Yandex Search Engine Package is a downloadable SQL data file that adds **Yandex** (``yandex.ru`` - no ``www.`` prefix) to SEO Panel's search engine list. Once imported, you can track keyword rankings in Russia's dominant search engine — which holds approximately 60% of the Russian search market — using all of SEO Panel's rank tracking tools.
 
 This package is ideal for businesses and agencies managing SEO for Russian-speaking markets and Eastern Europe / CIS countries.
 
@@ -69,7 +69,10 @@ Download the SQL file from the `Yandex Search Engine Package page <https://www.s
 
 **Step 3 — Verify**
 
-Go to **Admin Panel → Search Engine Manager** — Yandex will appear in the list with Active status.
+.. image:: ../_static/sp_yandex_manager.png
+   :alt: Search Engine Manager showing the imported yandex.ru entry as Active
+
+Go to **Admin Panel → Search Engine Manager** — Yandex will appear in the list as ``yandex.ru`` with Active status.
 
 .. note::
-   To manage the Yandex entry after import, use the **Search Engine Manager** to activate, inactivate or adjust the maximum results setting.
+   To manage the Yandex entry after import, use the **Search Engine Manager** to activate, inactivate or adjust the maximum results setting. The package ships with **Maximum Number of Results** set to just **1** - low compared to the other search-engine packages - so you'll likely want to raise it there before relying on Yandex rank data.

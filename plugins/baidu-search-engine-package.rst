@@ -69,7 +69,10 @@ Download the SQL file from the `Baidu Search Engine Package page <https://www.se
 
 **Step 3 — Verify**
 
-Go to **Admin Panel → Search Engine Manager** — Baidu will appear in the list with Active status.
+.. image:: ../_static/sp_baidu_manager.png
+   :alt: Search Engine Manager showing the imported www.baidu.com entry as Active
+
+Go to **Admin Panel → Search Engine Manager** — Baidu will appear in the list as ``www.baidu.com`` with Active status.
 
 .. note::
-   To manage the Baidu entry after import, use the **Search Engine Manager** to activate, inactivate or adjust the maximum results setting.
+   To manage the Baidu entry after import, use the **Search Engine Manager** to activate, inactivate or adjust the maximum results setting. Baidu's result pages are GBK-encoded (not UTF-8) - the package's entry already has its character encoding set correctly, so no extra configuration is needed for this.

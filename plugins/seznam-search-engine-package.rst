@@ -20,7 +20,7 @@ Seznam Search Engine Package
            <span style="color: #fff; font-size: 16px; font-weight: 700; line-height: 1;">Seznam Search Engine Package</span>
            <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">SQL Package</span>
          </div>
-         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Add <strong style="color:#fff;">Seznam (www.seznam.cz)</strong> to SEO Panel — track keyword rankings in the Czech Republic's top search engine.</div>
+         <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Add <strong style="color:#fff;">Seznam (seznam.cz)</strong> to SEO Panel — track keyword rankings in the Czech Republic's top search engine.</div>
        </div>
      </div>
      <a href="https://www.seopanel.org/plugin/l/44/seznam-search-engine-package/" target="_blank"
@@ -30,7 +30,7 @@ Seznam Search Engine Package
      </a>
    </div>
 
-The Seznam Search Engine Package is a downloadable SQL data file that adds **Seznam** (``www.seznam.cz``) to SEO Panel's search engine list. Once imported, you can track keyword rankings in the Czech Republic's most-used search engine using all of SEO Panel's rank tracking tools.
+The Seznam Search Engine Package is a downloadable SQL data file that adds **Seznam** (``seznam.cz`` - no ``www.`` prefix) to SEO Panel's search engine list. Once imported, you can track keyword rankings in the Czech Republic's most-used search engine using all of SEO Panel's rank tracking tools.
 
 This package is ideal for businesses and agencies managing SEO for Czech-speaking audiences.
 
@@ -69,7 +69,10 @@ Download the SQL file from the `Seznam Search Engine Package page <https://www.s
 
 **Step 3 — Verify**
 
-Go to **Admin Panel → Search Engine Manager** — Seznam will appear in the list with Active status.
+.. image:: ../_static/sp_seznam_manager.png
+   :alt: Search Engine Manager showing the imported seznam.cz entry as Active
+
+Go to **Admin Panel → Search Engine Manager** — Seznam will appear in the list as ``seznam.cz`` with Active status.
 
 .. note::
    To manage the Seznam entry after import, use the **Search Engine Manager** to activate, inactivate or adjust the maximum results setting.
