@@ -48,6 +48,9 @@ Projects Manager
 
 Projects Manager is used to organise your backlink tracking work. Each project belongs to a website and can contain multiple backlink trackers.
 
+.. image:: ../_static/sp_ld_projects_manager.png
+   :alt: Link Diagnosis Projects Manager showing a project list with website, status and actions
+
 The list can be filtered by **Website** and **Status** (Active / Inactive).
 
 **Creating a New Project**
