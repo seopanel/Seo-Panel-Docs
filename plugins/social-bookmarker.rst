@@ -55,7 +55,7 @@ The Projects Manager dashboard shows summary statistics cards at the top:
 - **Total Projects** – Total number of projects created
 - **Active Projects** – Number of currently active projects
 - **Total Submissions** – Cumulative number of submissions made across all projects
-- **Shared (7 days)** – Number of submissions made in the last 7 days
+- **Shared (7 days)** – Number of active *projects* with a submission attempt (successful, skipped or failed) in the last 7 days - a project count, not a submission count
 
 **Creating a New Project**
 
@@ -77,6 +77,9 @@ To create a new project:
 
 8. Click **Proceed** to save the project
 
+.. image:: ../_static/sb_new_project.png
+   :alt: Social Bookmarker's New Project form
+
 The project list shows each project with its website, last shared site, submission count, and status. You can click **View History** on any project to see its full submission timeline.
 
 **Project Actions**
@@ -93,6 +96,9 @@ Run Project
 ~~~~~~~~~~~
 
 Run Project is used to submit a project's link to social bookmarking sites. Select the website, project, and social bookmarking site, then click **Submit**.
+
+.. image:: ../_static/sb_run_project.png
+   :alt: Social Bookmarker's Run Project submission interface with Previous/Login/Submit/Register/Next tabs
 
 To run a project:
 
@@ -120,6 +126,9 @@ Social Bookmarker Manager
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Social Bookmarker Manager shows the full list of social bookmarking and networking sites registered in the plugin. Each entry includes the site name, submit link template, rank, and status.
+
+.. image:: ../_static/sb_social_bookmarker_manager.png
+   :alt: Social Bookmarker Manager listing registered sites with rank, submit link and status
 
 **Searching and Filtering**
 
@@ -171,6 +180,9 @@ Submission History
 
 Every project maintains a full submission history. Click **View History** next to any project in the Projects Manager to see the complete submission timeline.
 
+.. image:: ../_static/sb_view_history.png
+   :alt: Social Bookmarker submission history timeline with per-site status and notes
+
 The history page shows:
 
 - A **project summary** with the share URL and website name
@@ -178,7 +190,7 @@ The history page shows:
 - A **timeline** of individual submissions, each showing:
 
   - The social bookmarking site name
-  - Date and time of submission (with relative time, e.g. "3d ago")
+  - Date and time of submission (with relative time, e.g. "1 day ago")
   - Submission status: **Submitted**, **Skipped**, or **Failed**
   - Any notes associated with the submission
 
@@ -187,6 +199,9 @@ Plugin Settings
 ~~~~~~~~~~~~~~~
 
 Plugin Settings allow administrators to control user access permissions for the plugin.
+
+.. image:: ../_static/sb_plugin_settings.png
+   :alt: Social Bookmarker Plugin Settings
 
 The following settings are available:
 
@@ -203,7 +218,7 @@ To update settings:
 Supported Social Bookmarking Networks
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The plugin comes pre-loaded with approximately 150 social bookmarking and networking sites. Active sites include:
+The plugin comes pre-loaded with around 170 social bookmarking and networking site entries, of which about 40 are **Active** by default - the rest are pre-configured but switched off until activated from Social Bookmarker Manager above. Active sites include:
 
 - Threads
 - WhatsApp
