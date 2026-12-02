@@ -48,7 +48,7 @@ Covered Countries
 
 The package adds local search engine entries for the following countries and regions:
 
-**Google** (40+ variants)
+**Google** (48 variants)
 
 .. raw:: html
 
@@ -95,9 +95,9 @@ The package adds local search engine entries for the following countries and reg
      <span style="background:#e8f5e9; padding: 5px 10px; border-radius: 5px; font-size: 13px;">🇪🇬 google.com.eg (Egypt)</span>
    </div>
 
-**Yahoo** (30+ variants) — covers USA, UK, Germany, France, Japan, India, Australia, Canada, Brazil, Spain, Italy, Netherlands, Sweden, Norway, Denmark, Singapore, Malaysia, Philippines, Indonesia, Vietnam, Hong Kong, Taiwan, and more.
+**Yahoo** (28 variants) — covers USA, UK, Germany, France, Japan, India, Australia, Canada, Brazil, Spain, Italy, Netherlands, Sweden, Norway, Denmark, Singapore, Malaysia, Philippines, Indonesia, Vietnam, Hong Kong, Taiwan, and more.
 
-**Bing** (30+ variants) — covers USA, UK, Germany, France, India, Australia, Canada, Brazil, Japan, Spain, Italy, Netherlands, Sweden, Norway, Denmark, Singapore, Malaysia, Philippines, Indonesia, South Africa, New Zealand, and more.
+**Bing** (33 variants) — covers USA, UK, Germany, France, India, Australia, Canada, Brazil, Japan, Spain, Italy, Netherlands, Sweden, Norway, Denmark, Singapore, Malaysia, Philippines, Indonesia, South Africa, New Zealand, and more.
 
 ~~~~~~~~~~~~~
 How to Import
@@ -130,11 +130,14 @@ Replace ``your_db_user`` and ``your_db_name`` with your actual database credenti
 
 **Step 3 — Verify in SEO Panel**
 
+.. image:: ../_static/sp_lse_manager.png
+   :alt: Search Engine Manager listing newly-imported local search engines as Inactive
+
 After importing:
 
 1. Log in to SEO Panel
 2. Go to **Admin Panel → Search Engine Manager**
-3. The new local search engines will appear in the list with **Active** status
+3. The new local search engines will appear in the list, but with **Inactive** status by default - they won't show up in any tool's Search Engine dropdown until you activate them (see **Activating / Inactivating** below)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Using Local Search Engines
@@ -166,13 +169,19 @@ After importing, you can manage the local search engines from **Admin Panel → 
 
 **Activating / Inactivating**
 
-Select one or more search engines using the checkboxes and use the **Activate** or **Inactivate** buttons at the bottom of the list to bulk-toggle their status. Only **Active** search engines appear in tool dropdowns.
+.. image:: ../_static/sp_lse_local_engines.png
+   :alt: Search Engine Manager filtered to inactive google.* local engines, ready to bulk-activate
+
+Select one or more search engines using the checkboxes and use the **Activate** or **Inactivate** buttons at the bottom of the list to bulk-toggle their status. Only **Active** search engines appear in tool dropdowns - this is the step that actually makes a freshly-imported local engine usable.
 
 **Filtering the List**
 
-Use the **Search Engine** name filter and **Status** dropdown (Active / Inactive) to quickly find specific entries.
+Use the **Search Engine** name filter and **Status** dropdown (Active / Inactive) to quickly find specific entries. There's also a **Number of Results Per Page** column alongside Maximum Results - it's informational (a crawl parameter baked into the engine's URL pattern) and isn't user-editable.
 
 **Editing Maximum Results**
+
+.. image:: ../_static/sp_lse_edit_engine.png
+   :alt: Edit Search Engine form with the Maximum Results field
 
 Click any search engine name to edit its **Maximum Results** setting — the maximum number of search result pages to crawl when checking rankings for that engine.
 
