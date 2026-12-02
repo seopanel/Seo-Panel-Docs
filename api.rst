@@ -33,6 +33,8 @@ Regenerating either value immediately breaks every existing integration using th
 2. Functions
 ~~~~~~~~~~~~
 
+The API currently supports 5 categories: **website**, **keyword**, **user**, **searchengine** and **siteauditor** (the last two aren't covered by the sections below - see **Search Engine Management** and **Site Auditor Management** near the end of this page).
+
 The API currently supports the following functions
 
 
@@ -225,11 +227,64 @@ This command is used to get details of a website
 	        [user_id] => user id
 	        [status] => website status
 	)
-    
+
+.. note::
+   The real response today also includes several newer fields not shown above, added since this example was written: ``crawled``, ``analytics_view_id``, ``canonical_url``, ``viewport``, ``copyright``, ``expires``, ``rating``, ``distribution``, ``robots``, ``revisit_after``, ``og_title``, ``og_description``, ``og_image``, ``og_url``, ``twitter_card``, ``meta_charset``, ``lang_code`` and ``backlink_detail_checked_at`` - these mirror the fields set in the bundled Meta Tag Generator plugin's own form.
+
 **Error Response**
 
 	- response = Error
 	- error_msg = The invalid website id provided
+
+
+Get User Websites
+******************
+
+**Purpose**
+
+This command is used to get all websites belonging to a user.
+
+**Attributes**
+
+	- action = getUserWebsites
+	- id => The id of the user
+
+**Optional Attributes**
+
+	- status => Filter by website status [0/1]
+	- search => Filter by website name
+
+**Example Command**
+
+.. code-block:: php
+
+	<?php
+   $paramList['SP_API_KEY'] = "*******";
+	$paramList['API_SECRET'] = "*******";
+	$paramList['category'] = "website";
+	$paramList['action'] = "getUserWebsites";
+	$paramList['id'] = 1;
+
+**Successful Response**::
+
+	[response] => success
+	[result] => Array
+	    (
+	        [0] => stdClass Object
+	            (
+	                [id] => 999964
+	                [name] => PR Select Test
+	                [url] => https://pr-select-test.example.com
+	                [user_id] => 1
+	                [status] => 1
+	                ... (same fields as Get Website Details, one object per website)
+	            )
+	    )
+
+**Error Response**
+
+	- response = Error
+	- error_msg = The invalid user id provided
 
 
 Get Website Reports
@@ -639,6 +694,55 @@ This command is used to delete existing keyword in seo panel.
 
 	- response = Error
 	- error_msg = The invalid keyword id provided
+
+
+Get Website Keywords
+*********************
+
+**Purpose**
+
+This command is used to get all keywords tracked for a website.
+
+**Attributes**
+
+	- action = getWebsiteKeywords
+	- id => The id of the website
+
+**Optional Attributes**
+
+	- status => Filter by keyword status [0/1]
+	- search => Filter by keyword name
+
+**Example Command**
+
+.. code-block:: php
+
+	<?php
+   $paramList['SP_API_KEY'] = "*******";
+	$paramList['API_SECRET'] = "*******";
+	$paramList['category'] = "keyword";
+	$paramList['action'] = "getWebsiteKeywords";
+	$paramList['id'] = 1;
+
+**Successful Response**::
+
+	[response] => success
+	[result] => Array
+	    (
+	        [0] => stdClass Object
+	            (
+	                [id] => 1
+	                [name] => seo panel
+	                [website_id] => 1
+	                [searchengines] => 1:2:3
+	                [status] => 1
+	            )
+	    )
+
+**Error Response**
+
+	- response = Error
+	- error_msg = The invalid website id provided
 
 
 Get Keyword Details
@@ -1128,8 +1232,182 @@ This command is used to delete existing user in seo panel.
 
 	- response = Error
 	- error_msg = The invalid user id provided
-	
-	
+
+
+Get User Id by Username
+************************
+
+**Purpose**
+
+This command looks up a user's id from their username - useful when you only have the username and need the id for the other User/Website/Keyword API calls.
+
+**Attributes**
+
+	- action = getUserName
+	- username => The username of the user
+
+**Optional Attributes**
+
+
+
+**Example Command**
+
+.. code-block:: php
+
+	<?php
+   $paramList['SP_API_KEY'] = "*******";
+	$paramList['API_SECRET'] = "*******";
+	$paramList['category'] = "user";
+	$paramList['action'] = "getUserName";
+	$paramList['username'] = "spadmin";
+
+**Successful Response**
+
+	- response = success
+	- result = The user's id (a plain string, e.g. "1" - not an object)
+
+**Error Response**
+
+	- response = Error
+	- error_msg = Invalid username provided
+
+
+Search Engine Management
+-------------------------
+
+**Common Attributes**
+
+	- SP_API_KEY => Seo panel api key
+	- API_SECRET => Seo panel api secret key
+	- category = searchengine
+
+Get Search Engines
+*******************
+
+**Purpose**
+
+This command lists the search engines configured in SEO Panel (the same ones usable when creating a keyword's ``searchengines`` list).
+
+**Attributes**
+
+	- action = getSearchengines
+
+**Optional Attributes**
+
+	- status => Filter by status [0/1]
+	- search => Filter by domain name
+
+**Example Command**
+
+.. code-block:: php
+
+	<?php
+   $paramList['SP_API_KEY'] = "*******";
+	$paramList['API_SECRET'] = "*******";
+	$paramList['category'] = "searchengine";
+	$paramList['action'] = "getSearchengines";
+
+**Successful Response**::
+
+	[response] => success
+	[result] => Array
+	    (
+	        [0] => stdClass Object
+	            (
+	                [id] => 1
+	                [domain] => www.google.com
+	                [url] => https://www.google.com/search?hl=[--lang--]&q=[--keyword--]&start=[--start--]&cr=country[--country--]
+	                [cookie_send] =>
+	                [no_of_results_page] => 100
+	                [start] => 0
+	                [start_offset] => 100
+	                [max_results] => 100
+	                [regex] => (crawl regex pattern)
+	                [from_pattern] =>
+	                [to_pattern] =>
+	                [url_index] => 1
+	                [title_index] => 2
+	                [description_index] => 3
+	                [encoding] =>
+	                [status] => 1
+	                [updated] => 2026-11-23 14:39:09
+	            )
+	        [1] => stdClass Object(...)
+	    )
+
+There's no error case for this call other than the usual invalid key/secret response - it always returns an array (empty if no engines match the filters).
+
+
+Site Auditor Management
+-------------------------
+
+**Common Attributes**
+
+	- SP_API_KEY => Seo panel api key
+	- API_SECRET => Seo panel api secret key
+	- category = siteauditor
+
+.. note::
+   Before this category existed, Site Auditor data had no API access at all - only reachable indirectly through ``website.getReportById``, which bundles in Alexa/Google/Bing/saturation data but never Site Auditor. This wraps the same consolidated summary query the MCP server's ``get_site_auditor_summary`` tool uses.
+
+Get Site Auditor Report
+*************************
+
+**Purpose**
+
+This command gets a website's Site Auditor crawl summary - overall score, pages crawled, broken links, and HTTPS/mobile-friendly/backlink/indexed counts.
+
+**Attributes**
+
+	- action = getReportById
+	- id => The id of the website
+
+**Optional Attributes**
+
+
+
+**Example Command**
+
+.. code-block:: php
+
+	<?php
+   $paramList['SP_API_KEY'] = "*******";
+	$paramList['API_SECRET'] = "*******";
+	$paramList['category'] = "siteauditor";
+	$paramList['action'] = "getReportById";
+	$paramList['id'] = 1;
+
+**Successful Response**::
+
+	[response] => success
+	[result] => stdClass Object
+	    (
+	        [id] => The Site Auditor project id
+	        [website_id] => The website id
+	        [max_links] => Max pages to crawl per run
+	        [score] => Overall site health score
+	        [max_score] => The maximum possible score
+	        [cron] => Whether this project runs automatically via cron [0/1]
+	        [status] => 1
+	        [url] => website url
+	        [name] => website name
+	        [total_links] => Total pages found
+	        [crawled_links] => Pages actually crawled so far
+	        [last_updated] => Date of the last crawl
+	        [brocken] => Broken link count
+	        [no_backlinks] => Pages with no backlinks
+	        [mobile_friendly] => Mobile-friendly page count
+	        [https_secure] => HTTPS page count
+	        [pa_excellent] / [pa_good] / [pa_low] / [pa_none] => Page Authority buckets
+	        [google_backlinks] / [google_indexed] / [google_not_indexed] => Google indexing buckets
+	    )
+
+**Error Response**
+
+	- response = Error
+	- error_msg = Please provide a valid website id. *(or)* No Site Auditor project found for this website.
+
+
 3. Sample Code
 ~~~~~~~~~~~~~~
 
