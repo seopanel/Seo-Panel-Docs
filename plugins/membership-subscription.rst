@@ -48,33 +48,37 @@ The plugin menu provides the following sections:
 Orders
 ~~~~~~~~~~~~~~~~~~
 
-The Orders section lists all subscription purchases. Each order shows the user, plan (user type), amount, currency, payment gateway, payment status and order date.
+The Orders section lists all subscription purchases (internally these are called "invoices" in the database, but the UI and menu both call them Orders). Each row shows the order type (**register**, **upgrade** or **renew**), user, plan name, quantity, amount, total, last-updated time and status.
 
-**Filters:** Search by user or plan, filter by payment status and date range.
+**Filters:** Search by name and filter by user.
+
+Status is one of **Success**, **Pending**, **Cancelled** or **Error** - only the first three have a distinct colour badge in the list; Error renders with the same badge style as Pending.
 
 **Viewing an Order**
 
-Click any order to view its full detail page, which includes:
+Click **View** on any order to open its full detail page, which includes:
 
-- Order ID, user details, plan purchased
-- Payment gateway used and transaction reference
-- Payment status (Pending, Completed, Failed, Refunded)
-- Invoice download link
+- Order ID, date, status, transaction ID and user
+- **Paid By** - which payment gateway was used
+- **Type** - register / upgrade / renew
+- An **Order Items** table (item, quantity, amount, total)
+- A **Transaction Log** with raw gateway responses/notes
 
 .. image:: ../_static/sp_sub_invoice.png
    :alt: Membership Subscription invoice showing order details, user information and payment summary
 
 **Order Actions**
 
-- **View** – Open the full order detail and invoice
-- **Mark as Paid** – Manually mark a pending order as completed
-- **Delete** – Remove an order record
+Each row in the list only has two actions - there's no way to manually mark an order as paid or delete one from this screen:
+
+- **View** – Open the full order detail page shown above
+- **PDF** – Download the invoice as a PDF directly
 
 ~~~~~~~~~~~~~~~~~~
 User Type Manager
 ~~~~~~~~~~~~~~~~~~
 
-User Type Manager (accessible via the sidebar link to SEO Panel's core User Types page) is where subscription plans are defined. Each user type becomes a purchasable plan. Configure the plan name, access permissions, pricing, billing period and trial options.
+User Type Manager (accessible via the sidebar link to SEO Panel's core User Types page) is where subscription plans are defined. Each user type becomes a purchasable plan. With this plugin active, the New/Edit User Type form gains two extra fields alongside the usual access limits: a flat **Price (Monthly)** and a **Free Trial Period (Days)** - there's no separate billing-period selector, every plan is billed monthly.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Payment Gateway Manager
@@ -83,36 +87,33 @@ Payment Gateway Manager
 .. image:: ../_static/sp_sub_payment_gateways.png
    :alt: Membership Subscription Payment Gateway Manager showing PayPal and Stripe configuration cards
 
-Payment Gateway Manager (admin only) configures the payment providers used for checkout.
+Payment Gateway Manager (admin only) configures the payment providers used for checkout. It ships with three gateway entries out of the box, each an independently-activatable card:
 
-**Supported Gateways**
+- **Paypal Standard** – the live PayPal gateway. Configure with your **Paypal Business Email** and **Paypal Token** (this is classic PayPal Standard/IPN, not a Client ID/Secret OAuth integration).
+- **Paypal Standard Sandbox** – a separate gateway entry for PayPal's sandbox, with the same Business Email/Token fields, so you can test checkout without touching the live configuration.
+- **Stripe** – configure with your **Stripe Publishable Key** and **Stripe Secret Key**.
 
-- **PayPal** – Configure with your PayPal Client ID and Client Secret. Supports sandbox mode for testing.
-- **Stripe** – Configure with your Stripe Publishable Key and Secret Key. Supports test mode.
-
-Each gateway card shows its current status (Active / Inactive) and a quick-edit button to update credentials. Toggle a gateway on or off without deleting its configuration.
+Each card shows its current status (Active / Inactive). Only one gateway needs to be Active for checkout to work; use **Edit Settings** to update credentials and **Activate**/**Inactivate** to toggle a gateway without deleting its configuration.
 
 ~~~~~~~~~~~~~~~~~~~~~~
 Email Template Manager
 ~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: ../_static/sp_sub_email_tpl.png
-   :alt: Membership Subscription Email Template Manager showing editable email templates for order confirmation and renewal
+   :alt: Membership Subscription Email Template Manager showing the two renewal and expiry email templates
 
-Email Template Manager (admin only) lets you customise the transactional emails sent to users at key subscription lifecycle events.
+Email Template Manager (admin only) lets you customise the transactional emails sent to users at key subscription lifecycle events. There are two templates:
 
-**Available email templates include:**
+- **SUBSCRIPTION_RENEWAL_REMINDER** – sent ahead of a subscription's renewal date
+- **SUBSCRIPTION_EXPIRED_NOTIFICATION** – sent once a subscription has expired
 
-- Order confirmation / payment received
-- Subscription renewal reminder
-- Subscription expiry notice
-- Payment failed notification
+There's no separate order-confirmation or payment-failed template - these two cover the plugin's automated (cron-driven) notifications only.
 
-Each template has a **Name**, **Subject** and rich-text **Email Body** (powered by TinyMCE). Use dynamic placeholders in the body to insert user-specific data such as name, plan, expiry date and invoice link.
+Each template has a **Subject** and rich-text **Email Body** (powered by TinyMCE). Use dynamic placeholders in the body to insert user-specific data such as name, plan and expiry date.
 
 To edit a template:
 
-1. Click the template name
+1. Click **Edit Template** on the card
 2. Update the **Subject** and **Email Body**
 3. Click **Proceed** to save
 
@@ -120,7 +121,14 @@ To edit a template:
 Cron Command
 ~~~~~~~~~~~~
 
-The Cron Command section (admin only) provides the server command to automate subscription renewal reminder emails and expiry processing. Add the command to your server crontab.
+.. image:: ../_static/sp_sub_cron.png
+   :alt: Membership Subscription Cron Command showing the default daily renewal/expiry cron job
+
+The Cron Command section (admin only) provides the server command to automate subscription renewal reminder emails and expiry processing. By default it runs once a day at midnight:
+
+.. code-block:: bash
+
+   0 0 * * * php /path/to/seopanel/plugins/Subscription/cron.php
 
 Access via **Admin Panel → Membership Subscription → Cron Command** to get the pre-filled command for your installation path.
 
@@ -128,4 +136,14 @@ Access via **Admin Panel → Membership Subscription → Cron Command** to get t
 Settings
 ~~~~~~~~
 
-Plugin Settings (admin only) contains global configuration for currency, company details and payment behaviour. Update the values and click **Proceed** to save.
+.. image:: ../_static/sp_sub_settings.png
+   :alt: Membership Subscription Settings showing the default payment plugin and renewal/expiry reminder day thresholds
+
+Plugin Settings (admin only) is short - there's no currency or company-details configuration here, just:
+
+- **Default Payment Plugin** – which configured gateway checkout uses when a user doesn't choose one
+- **Membership Renewal Reminder 1 (Before)** – days before expiry to send the first renewal reminder (default: 14)
+- **Membership Renewal Reminder 2 (Before)** – days before expiry to send the second renewal reminder (default: 7)
+- **Membership Expired Notification (After)** – days after expiry to send the expired notification (default: 3)
+
+Update the values and click **Proceed** to save.
