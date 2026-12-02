@@ -18,7 +18,7 @@ Captcha Bypass
        <div>
          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
            <span style="color: #fff; font-size: 16px; font-weight: 700; line-height: 1;">Captcha Bypass Plugin</span>
-           <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">v1.1.0</span>
+           <span style="background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; line-height: 1.5;">v2.0.0</span>
          </div>
          <div style="color: rgba(255,255,255,0.82); font-size: 13px; line-height: 1.4;">Automatically solve captchas during directory submissions — <strong style="color:#fff;">fully automated link building</strong> with no manual interruptions.</div>
        </div>
@@ -41,25 +41,29 @@ The plugin menu provides the following sections (admin only):
 Captcha Bypass Manager
 ~~~~~~~~~~~~~~~~~~~~~~
 
-The Captcha Bypass Manager lists all configured captcha solving service accounts. Each entry shows the service name, type (identifier), username, and status.
+.. image:: ../_static/sp_cb_manager.png
+   :alt: Captcha Bypass Manager listing configured solving-service accounts
+
+The Captcha Bypass Manager lists all configured captcha solving service accounts. Each entry shows its ID, name, type, username (Deathbycaptcha only - blank for the rest) and status.
 
 **Supported Services**
 
-- **Death By Captcha** (deathbycaptcha)
-- **Anti-Captcha** (anti-captcha)
-- **2Captcha** (2captcha)
-- **RuCaptcha** (rucaptcha)
-- **Captchas.io** (captchas.io)
+- **Anti-captcha**
+- **Deathbycaptcha**
+- **2captcha**
+- **Rucaptcha**
+- **Captchas.io**
 
 **Adding a New Captcha Service**
 
+.. image:: ../_static/sp_cb_new_service.png
+   :alt: New Captcha Bypass Service form with name, type and API key fields
+
 1. Click **New Captcha Bypass Service**
 2. Enter a **Name** to identify this account
-3. Select the **Service Type** (identifier)
-4. Enter your **Username** for the service
-5. Enter your **Password**
-6. Enter your **API Key** (if required by the selected service)
-7. Click **Proceed** to save
+3. Select the **Type**
+4. Enter credentials for that service - **Deathbycaptcha** is the one exception, asking for **Username** and **Password** instead; every other service (Anti-captcha, 2captcha, Rucaptcha, Captchas.io) asks for a single **API Key** field - never both
+5. Click **Proceed** to save
 
 **Service Actions**
 
@@ -71,7 +75,13 @@ The Captcha Bypass Manager lists all configured captcha solving service accounts
 Settings
 ~~~~~~~~
 
-Plugin Settings (admin only) allows configuring how the captcha bypass behaves globally within SEO Panel's directory submission workflow.
+.. image:: ../_static/sp_cb_settings.png
+   :alt: Captcha Bypass Settings with directory auto-submission toggle and interval
+
+Plugin Settings (admin only) isn't about captcha-solving behaviour at all - it's a single feature for automatically running Directory Submission on a schedule:
+
+- **Enable directory auto submission** – When enabled, SEO Panel automatically triggers directory submission runs in the background instead of requiring a manual click
+- **Directory auto submission interval** – How many minutes to wait between automatic runs (default: 20)
 
 .. note::
-   Once a captcha solving service is configured and activated, SEO Panel's Directory Submission tool will automatically use it whenever a captcha is encountered. No additional setup is required in the directory submission workflow.
+   Once a captcha solving service is configured and activated, SEO Panel's Directory Submission tool will automatically use it whenever a captcha is encountered. No additional setup is required in the directory submission workflow - the two Settings fields above only control whether/how often submissions run automatically, not whether captchas get solved.
