@@ -30,15 +30,15 @@ Social Media Manager
      </a>
    </div>
 
-Social Media Manager automates the scheduling and posting of status updates to major social networks — Facebook, LinkedIn and Twitter — directly from SEO Panel. Organise posts into projects, schedule them with a date and time, run them via cron, and track submission results.
+Social Media Manager automates the scheduling and posting of status updates to major social networks — Facebook, LinkedIn, Twitter, Pinterest and Google My Business — directly from SEO Panel. Organise posts into projects, schedule them with a date and time, run them via cron, and track submission results.
 
 The plugin menu provides the following sections:
 
 - **Projects Manager** – Organise social media campaigns by website
 - **Post Manager** – Create and manage scheduled social media posts
-- **Connection Manager** – Connect social media accounts (Facebook, LinkedIn, Twitter)
+- **Connection Manager** – Create and authorise the accounts/pages you post to
 - **Submission Reports** – View posting results and delivery status
-- **Social Media Manager** – Manage available social platforms (admin only)
+- **Social Media Manager** – Configure each platform's API app credentials (admin only)
 - **Cron Command** – Set up automated posting (admin only)
 - **Plugin Settings** – Configure user access (admin only)
 
@@ -48,13 +48,15 @@ Projects Manager
 
 Projects Manager organises your social media campaigns. Each project is linked to a website and contains a collection of posts. Filter by website and status.
 
+.. image:: ../_static/sp_sme_projects_manager.png
+   :alt: Social Media Manager Projects Manager listing campaigns with website, created date and status
+
 **Creating a New Project**
 
 1. Click **New Project**
 2. Select the **Website**
 3. Enter the project **Name**
-4. Enter a **Description**
-5. Click **Proceed** to save
+4. Click **Proceed** to save
 
 **Project Actions**
 
@@ -71,15 +73,19 @@ Post Manager is where individual social media posts are created and scheduled. F
 
 **Creating a New Post**
 
-1. Click **New Post**
+.. image:: ../_static/sp_sme_new_post.png
+   :alt: Social Media Manager New Status form with content fields and per-platform connections to target
+
+1. Click **New Status**
 2. Select the **Project**
-3. Enter the target **URL** to share
-4. Enter the post **Title** (max ~200 chars, with character counter)
+3. Enter the target **URL** to share — click **Crawl Meta Data** to auto-fill the Title and Description from that page
+4. Enter the post **Title** (with character counter)
 5. Enter the **Description** (with character counter)
 6. Enter **Tags** (optional, with character counter)
 7. Enter an **Image URL** or upload an image for the post
-8. Set the **Schedule Time** — date and hour/minute for when the post should be published
-9. Click **Proceed** to save
+8. Set the **Scheduled Time** — date and hour for when the post should be published
+9. Under **Social Media Connections**, each platform lists your connected accounts/pages for it - select which ones this post should go out to (a platform with no connected account shows "No connections found" and a link to create one)
+10. Click **Proceed** to save
 
 **Post Actions**
 
@@ -92,39 +98,73 @@ Post Manager is where individual social media posts are created and scheduled. F
 Connection Manager
 ~~~~~~~~~~~~~~~~~~
 
-Connection Manager handles the OAuth connections between SEO Panel and your social media accounts. Each user can connect their own accounts.
+Connection Manager is where you create a named connection for one platform, then authorise it so SEO Panel can post through it. A connection isn't the OAuth app itself - that's configured once, admin-side, in Social Media Manager below; a connection is your own account/page under that app.
+
+.. image:: ../_static/sp_sme_connection_manager.png
+   :alt: Social Media Manager Connection Manager listing connections with source, user, status and connection info
 
 **Supported Platforms**
 
-- **LinkedIn** — requires Client ID and Client Secret from a LinkedIn Developer App
-- **Twitter / X** — requires Consumer Key and Consumer Secret from a Twitter Developer App
-- **Facebook** — requires App ID and App Secret from a Facebook Developer App
+- **LinkedIn**
+- **Twitter**
+- **Facebook**
+- **Pinterest**
+- **Google My Business**
+
+**Creating a New Connection**
+
+.. image:: ../_static/sp_sme_new_connection.png
+   :alt: Social Media Manager New Connection form with name, source and submission pages fields
+
+1. Click **New Connection**
+2. Enter a **Name** (internal label)
+3. Select the **Source** platform
+4. Set the **Submission Pages** — for Twitter and LinkedIn this is fixed to your profile URL; for Facebook, Pinterest and Google My Business, enter one or more page/board/profile URLs you manage (add more with the **+** button). You can fill these in by hand, or leave it to **Crawl Submission Pages** (see below) once connected
+5. Click **Proceed** to save
 
 **Connecting an Account**
 
-1. Select the **Social Platform** from the filter
-2. Click the connect button for the desired platform
-3. You will be redirected to the platform's OAuth authorisation page
-4. Approve the connection and you will be redirected back to SEO Panel
+1. Select **Connect** from a connection's action dropdown
+2. You will be redirected to the platform's OAuth authorisation page
+3. Approve the connection and you will be redirected back to SEO Panel
 
-Once connected, the account appears in the Connection Manager with status **Active** and can be used for post submission.
+Once connected, the connection's **Status** and **Connection Info** update, and it becomes available to target from Post Manager.
 
 **Connection Actions**
 
-- **Activate / Inactivate** – Enable or disable the connection
+- **Connect** – Authorise this connection via the platform's OAuth flow (shown while not yet connected)
+- **Disconnect** – Revoke the authorisation (shown once connected)
+- **Crawl Submission Pages** – Re-discover the pages/boards you manage on a connected account and add any new ones (Facebook, Pinterest and Google My Business only - not available for Twitter/LinkedIn)
+- **Edit** – Modify the connection's name, source or submission pages
 - **Delete** – Remove the connection
 
 ~~~~~~~~~~~~~~~~~~~~
 Submission Reports
 ~~~~~~~~~~~~~~~~~~~~
 
-Submission Reports shows the result of each post submission attempt. Filter by project, post and status. Each report entry shows the social platform, post title, submission status (Success / Failed) and timestamp.
+Submission Reports shows the result of each post submission attempt. Filter by **Project**, **Post**, **Connection**, **Status** and date **Period**. Each report entry shows the post, the connection (platform) it was sent to, a link to the published post, its project, status, submission method, scheduled time, published time and a submission log.
 
 ~~~~~~~~~~~~~~~~~~~~~
 Social Media Manager
 ~~~~~~~~~~~~~~~~~~~~~
 
-Social Media Manager (admin only) lists the social platforms registered in the plugin (LinkedIn, Twitter, Facebook) and allows admins to activate or inactivate platforms globally.
+Social Media Manager (admin only) is where the API app credentials for each platform are configured, once, for the whole install - every user's Connection Manager authorises against these.
+
+.. image:: ../_static/sp_sme_media_list.png
+   :alt: Social Media Manager admin list of platforms with status
+
+The list shows all 5 platforms (LinkedIn, Twitter, Facebook, Pinterest, Google My Business), each with its own **Activate/Inactivate** toggle to control whether it's offered anywhere in the plugin. Click a platform, or select **Edit**, to configure it:
+
+.. image:: ../_static/sp_sme_edit_media.png
+   :alt: Social Media Manager Edit Media form with app credentials and callback URL
+
+- **LinkedIn** – Client ID, Client Secret
+- **Twitter** – Consumer key, Consumer secret
+- **Facebook** – Application Id, Secret Key
+- **Pinterest** – Application Id, Secret Key
+- **Google My Business** – Google API Client Id, Google API Client Secret
+
+Each platform also shows a read-only **Callback URL** - set this in that platform's own developer app settings so its OAuth redirect reaches this install.
 
 ~~~~~~~~~~~~
 Cron Command
@@ -132,10 +172,17 @@ Cron Command
 
 The Cron Command section (admin only) provides the command to automate post scheduling. Add it to your server crontab to publish scheduled posts without manual triggering.
 
-Access via **Admin Panel → Social Media Manager → Cron Command** to get the exact pre-filled command for your installation.
+Access via **Admin Panel → Social Media Manager → Cron Command** to get the exact pre-filled command for your installation. The default schedule runs every hour:
+
+.. code-block:: bash
+
+   0 * * * * php /path/to/seopanel/plugins/socialmediaengine/socialmediaenginecron.php
 
 ~~~~~~~~~~~~~~~
 Plugin Settings
 ~~~~~~~~~~~~~~~
+
+.. image:: ../_static/sp_sme_plugin_settings.png
+   :alt: Social Media Manager Plugin Settings
 
 - **Allow user to access project manager** – When enabled, non-admin users can access Projects Manager, Post Manager, Connection Manager and Submission Reports
