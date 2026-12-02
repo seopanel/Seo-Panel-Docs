@@ -46,6 +46,9 @@ The plugin menu provides the following sections:
 Projects Manager
 ~~~~~~~~~~~~~~~~
 
+.. image:: ../_static/sp_sd_projects.png
+   :alt: SEO Diary Projects Manager listing projects by website and status
+
 Projects Manager organises your SEO work into named projects tied to a website. Admins can filter the project list by user.
 
 **Creating a New Project**
@@ -68,28 +71,37 @@ Projects Manager organises your SEO work into named projects tied to a website. 
 Project Summary
 ~~~~~~~~~~~~~~~
 
-Project Summary provides an at-a-glance overview of a selected project, including total diary entries, task completion status, and recent activity. Use this to quickly assess the health and progress of an SEO campaign.
+.. image:: ../_static/sp_sd_project_summary.png
+   :alt: SEO Diary Project Summary listing a project's diary entries with comment counts
+
+Project Summary shows a selected project's description followed by every diary entry logged under it, each with its own description and comment count. Use this to quickly review what's been done (and discussed) on an SEO campaign without switching to Diary Manager.
 
 ~~~~~~~~~~~~~~
 Diary Manager
 ~~~~~~~~~~~~~~
 
+.. image:: ../_static/sp_sd_diary_manager.png
+   :alt: SEO Diary Diary Manager listing entries with category, due date, assignee and status
+
 Diary Manager is where individual SEO task entries are logged. Each diary entry records a specific piece of work done for a project, including its category, assignee, due date, and completion status.
 
 **Filters available:**
 
-- Project, Category, Assignee, Keywords, Status, Date range
+- Project, Category, Assignee, Keywords, Status, and a Sort by/direction control (not a date range)
 
 **Creating a New Diary Entry**
 
+.. image:: ../_static/sp_sd_new_diary.png
+   :alt: SEO Diary New Diary form with project, category, assignee, due date and status fields
+
 1. Click **New Diary**
 2. Select the **Project**
-3. Select the **Category** (e.g. On-Page, Link Building, Content, Technical)
+3. Select the **Category** - the built-in categories are **Todo**, **Notification**, **Directory submission**, **Newsletter**, **Social Media Submission** and **General** (not freely editable per-project SEO categories)
 4. Enter a **Title** for the task
 5. Enter a **Description** of the work done or to be done
 6. Select an **Assignee** (team member responsible)
 7. Set the **Due Date** (``YYYY-MM-DD``)
-8. Set the **Status** (Open, In Progress, Completed, etc.)
+8. Set the **Status** - **New**, **Inprogress**, **Feedback**, **Blocked**, **Closed** or **Cancelled** (there's no "Open" or "Completed" status)
 9. Check **Email Notification** to send an alert to the assignee
 10. Click **Proceed** to save
 
@@ -103,17 +115,26 @@ Diary Manager is where individual SEO task entries are logged. Each diary entry 
 My Tasks
 ~~~~~~~~
 
+.. image:: ../_static/sp_sd_my_tasks.png
+   :alt: SEO Diary My Tasks listing entries assigned to the current user
+
 My Tasks shows all diary entries assigned to the currently logged-in user. Filter by Project, Keywords, Status and sort order to focus on what needs attention. This gives each team member a personal to-do view without seeing unrelated projects.
 
 ~~~~~~~~~~~~~~~
 Diary Comments
 ~~~~~~~~~~~~~~~
 
-The Diary Comments section provides a threaded comment feed across diary entries. Team members can leave notes, ask questions, or provide updates on any entry. Supports filtering by project and keyword search.
+.. image:: ../_static/sp_sd_diary_comments.png
+   :alt: SEO Diary Diary Comments thread for one diary entry, with a dropdown to switch entries
+
+Diary Comments shows one diary entry's comment thread at a time - a **Name** dropdown (titled by entry name) lets you switch between all of your diary entries without leaving the page. There's no project filter or keyword search here; use Diary Manager's own **Comments** action, or this page's dropdown, to jump to a specific entry's thread. Add a new comment at the bottom and click **Add Comment**.
 
 ~~~~~~~~
 Settings
 ~~~~~~~~
+
+.. image:: ../_static/sp_sd_settings.png
+   :alt: SEO Diary Plugin Settings with project-manager access and reminder-email toggles
 
 Plugin Settings (admin only):
 
@@ -128,6 +149,6 @@ With **Send due-date reminder emails** enabled above, add this to your server's 
 
 .. code-block:: bash
 
-   0 8 * * * php /opt/lampp/htdocs/seopanel/plugins/SeoDiary/diarycron.php
+   0 8 * * * php /path/to/seopanel/plugins/SeoDiary/diarycron.php
 
 Run once a day, it emails the assignee of any open (not Closed/Cancelled) diary entry due tomorrow, due today, or overdue - worded accordingly - skipping any entry it already reminded about today.
