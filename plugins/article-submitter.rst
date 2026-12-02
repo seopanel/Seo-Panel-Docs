@@ -30,22 +30,30 @@ Article Submitter & Spinner
      </a>
    </div>
 
-Article Submitter & Spinner combines content creation and automated submission into one workflow. Search any keyword to pull snippets from search engine results, assemble them into an article draft, spin the content to create unique variations, and then submit the article to configured article directories and blogs — building backlinks at scale.
+Article Submitter & Spinner combines content creation and automated submission into one workflow. Search any keyword to pull snippets from search results, assemble them into an article draft, spin the content to create unique variations, and then submit the article to your connected WordPress, WordPress.com, Tumblr or Blogger blogs — building backlinks at scale.
 
 The plugin menu provides the following sections:
 
 - **Project Manager** – Organise article creation by website
 - **Article Manager** – Create and manage article drafts
 - **Article Spinner** – Generate article content from keyword searches and spin for uniqueness
-- **Article Submitter** – Submit saved articles to directories and blogs
+- **Article Submitter** – Submit saved articles to connected blogs
 - **Skipped Submissions** – View submissions that were skipped during the process
 - **Submission Reports** – Track submission results per article
-- **Article Directory Manager** – Manage the list of target directories (admin only)
-- **Plugin Settings** – Configure user access (admin only)
+- **Article Directory Manager** – Connect the WordPress/Tumblr/Blogger blogs articles get published to
+- **Categories** – Manage reusable article/blog categories
+- **HashTags** – Manage reusable hashtags for social-style blog platforms
+- **Short Codes** – Manage reusable text snippets to insert into articles
+- **Plugin Settings** – Configure user access and blog-connection API credentials (admin only)
+
+Project Manager, Article Manager, Article Spinner, Article Submitter, Skipped Submissions and Submission Reports are all shown together, gated by the same **Allow user to access the project manager** setting - for non-admins without that permission, none of the six appear. Article Directory Manager, Categories, HashTags and Short Codes are gated separately by **Allow user to access the article directory manager**; Plugin Settings itself stays admin-only.
 
 ~~~~~~~~~~~~~~~
 Project Manager
 ~~~~~~~~~~~~~~~
+
+.. image:: ../_static/sp_as_project_manager.png
+   :alt: Article Submitter Project Manager listing projects by website
 
 Projects Manager organises articles by website. Filter by website to see the relevant projects.
 
@@ -67,7 +75,10 @@ Projects Manager organises articles by website. Filter by website to see the rel
 Article Manager
 ~~~~~~~~~~~~~~~
 
-Article Manager lists all article drafts created under each project. Each article shows its title, project, user and status.
+.. image:: ../_static/sp_as_article_manager.png
+   :alt: Article Submitter Article Manager listing article drafts with category and status
+
+Article Manager lists all article drafts created under each project. Each article shows its title, project, category and status (not a user column).
 
 **Creating a New Article**
 
@@ -75,20 +86,25 @@ Articles are typically created via the Article Spinner. You can also create one 
 
 **Article Actions**
 
-- **Edit** – Modify title and content
-- **Submit** – Send this article to the Article Submitter
+- **Inactivate** – Toggle the article's status
+- **Edit Article** – Modify title and content
+- **Copy Article** – Duplicate the article as a new draft
+- **Submit Article** – Send this article to the Article Submitter
 - **Delete** – Remove the article
 
 ~~~~~~~~~~~~~~~
 Article Spinner
 ~~~~~~~~~~~~~~~
 
-The Article Spinner is the content generation engine. It searches a keyword against a selected search engine, fetches result snippets, and assembles them into a draft article which you can edit and spin.
+.. image:: ../_static/sp_as_spinner.png
+   :alt: Article Submitter Article Spinner with keyword, language and country fields
+
+The Article Spinner is the content generation engine. It searches a keyword (scoped by language and country, not a search-engine picker), fetches result snippets, and assembles them into a draft article which you can edit and spin.
 
 **To generate and spin an article:**
 
 1. Enter a **Keyword** to search
-2. Select the **Search Engine** to pull results from
+2. Select the **Language** and **Country** to search from (there's no separate search-engine picker)
 3. Click **Search**
 4. Review and edit the generated article draft in the text area
 5. Click **Spin Article** to generate a unique variation using spin syntax (e.g. ``{word1|word2|word3}``)
@@ -99,42 +115,98 @@ The Article Spinner is the content generation engine. It searches a keyword agai
 Article Submitter
 ~~~~~~~~~~~~~~~~~
 
-The Article Submitter sends a saved article to the configured article directories and blogs.
+.. image:: ../_static/sp_as_submitter.png
+   :alt: Article Submitter article submission form with article dropdown
+
+The Article Submitter sends a saved article to the connected blogs.
 
 **To submit an article:**
 
 1. Select the **Article** from the dropdown
 2. Click **Proceed**
 
-The submission process runs automatically, opening each directory in sequence and submitting the article content. The results are recorded in Submission Reports.
+The submission process runs automatically, opening each connected blog in sequence and submitting the article content. The results are recorded in Submission Reports.
 
 ~~~~~~~~~~~~~~~~~~~~
 Skipped Submissions
 ~~~~~~~~~~~~~~~~~~~~
 
-Skipped Submissions lists directories that were bypassed during a submission run — for example, those that were inactive or returned an error. Review this list to identify directories that need attention.
+.. image:: ../_static/sp_as_skipped.png
+   :alt: Article Submitter Skipped Submissions filtered by article
+
+Skipped Submissions lists, per article, which connected blogs were bypassed during a submission run. Filter by **Article**; the list shows **Website**, **Article** and an **Action** column with an **Undo Skip** option to retry that blog on the next submission run.
 
 ~~~~~~~~~~~~~~~~~~~~
 Submission Reports
 ~~~~~~~~~~~~~~~~~~~~
 
-Submission Reports shows the outcome of each article submission. Filter by project, article and submission status (Success / Failed / Skipped). Each entry shows the directory name, submission time and result.
+.. image:: ../_static/sp_as_reports.png
+   :alt: Article Submitter Submission Reports filters for project, article, website and period
+
+Submission Reports shows the outcome of each article submission. Filter by **Project**, **Article**, **Website** and **Period** (date range) - there's no status filter. Each row shows the **Article**, **Website**, a **Submit Log**, **Status**, a **Reference** (e.g. the published post's URL/ID) and when it was **Updated**.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 Article Directory Manager
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Article Directory Manager (admin only) lists all configured article directories and blogs available for submission. Each directory entry includes its URL, submission script type, status and other configuration details.
+.. image:: ../_static/sp_as_directory_manager.png
+   :alt: Article Submitter Article Directory Manager showing blog connection options
+
+Despite the name, this isn't a list of classic article-directory submission targets - it's where you connect the actual **blogs** your articles get published to. Four connection types are supported:
+
+- **Add Hosted WordPress Blog** – a self-hosted WordPress site, connected via XML-RPC (site name, URL, optional HTTP auth username/password)
+- **Connect to WordPress.com** – OAuth connection to a WordPress.com-hosted blog
+- **Connect to Tumblr** – OAuth connection to a Tumblr blog
+- **Connect to Blogger** – via your Google account, connected from SEO Panel's core **Connections** page rather than from here
+
+WordPress.com and Tumblr connections require their respective API credentials to be configured first under Plugin Settings.
+
+The list columns are **Website**, **Type**, **Url**, **Public**, **Publish**, **Primary** (the default blog used for publishing) and **Status**.
+
+**New/Edit Article Directory fields** (for the Hosted WordPress option): **Type**, **Article Directory Name**, **Article Directory Url**, an **Authentication** toggle (reveals Username/Password for HTTP-protected XML-RPC endpoints), **Category** and **HashTags** (multi-select, tied to the Categories/HashTags managers below), **Public**, **Publish Article** and **Primary Site Blog**.
 
 **Actions:**
 
-- **Activate / Inactivate** – Include or exclude a directory from submission runs
-- **Edit** – Modify the directory's submission settings
-- **Delete** – Remove a directory
+- **Activate / Inactivate** – Include or exclude a connected blog from submission runs
+- **Edit** – Modify the connection's settings
+- **Delete** – Remove a connection
+
+~~~~~~~~~~
+Categories
+~~~~~~~~~~
+
+.. image:: ../_static/sp_as_categories.png
+   :alt: Article Submitter Categories manager
+
+Categories are reusable labels you can attach to a blog connection (and select for an article) - manage them here before they show up in the Article Directory Manager's Category field. Search by name and filter by status; **New Category**, **Enable**, **Disable** and **Delete** are available in bulk.
+
+~~~~~~~~
+HashTags
+~~~~~~~~
+
+.. image:: ../_static/sp_as_hashtags.png
+   :alt: Article Submitter HashTags manager
+
+HashTags work the same way as Categories, but for platforms that use hashtags (e.g. Tumblr) instead of categories. Same search/status filter and bulk **New HashTag** / **Enable** / **Disable** / **Delete** actions.
+
+~~~~~~~~~~~
+Short Codes
+~~~~~~~~~~~
+
+.. image:: ../_static/sp_as_short_codes.png
+   :alt: Article Submitter Short Code Manager
+
+Short Codes are reusable text snippets - each has a **Short Code**, a **Description** and the actual **Content** it expands to - useful for boilerplate like a signature, disclaimer or affiliate link you want to insert into multiple articles without retyping it. Same search/status filter and bulk **New Short Code** / **Enable** / **Disable** / **Delete** actions.
 
 ~~~~~~~~~~~~~~~
 Plugin Settings
 ~~~~~~~~~~~~~~~
 
-- **Allow user to access project manager** – When enabled, non-admin users can create projects, manage articles, use the spinner and submitter, and view reports
-- **Allow user to access article directory manager** – When enabled, non-admin users can manage the article directory list
+.. image:: ../_static/sp_as_settings.png
+   :alt: Article Submitter Plugin Settings showing blog API credential fields
+
+- **Allow user to access the project manager** – When enabled, non-admin users can create projects, manage articles, use the spinner and submitter, and view reports
+- **Allow user to access the article directory manager** – When enabled, non-admin users can manage blog connections, Categories, HashTags and Short Codes
+- **WordPress.com App Client ID / Client Secret** – required before users can use the **Connect to WordPress.com** option
+- **Tumblr Consumer Key / Consumer Secret** – required before users can use the **Connect to Tumblr** option
+- **Article Post Types** – a comma-separated list of post-type labels (default: ``Promotion,Service,Product,Holiday,Event,Sale,Other``) offered when creating an article. Its own field label doesn't render in the UI (a blank label next to the textarea) - a real display bug in the plugin, not a sign the setting is missing.
