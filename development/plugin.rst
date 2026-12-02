@@ -70,56 +70,57 @@ It is customary to follow the standard header with information about licensing f
 **Plugin Files**
 
 If you are creating a plugin Named **Test Plugin**, Then plugin file structure should be like below list
-   
+
    - TestPlugin
       - TestPlugin.ctrl.php
       - css
       - js
       - images
-      - views
-	      - menu.ctp
+      - themes
+         - classic
+            - views
+               - menu.ctp.php
       - conf.php
       - plugin.xml
       - database.sql
       - upgrade.sql
-  
-      
+
    **i) TestPlugin**
 
    First step is to create a folder named **"TestPlugin"**,  which contains all plugin files and folders. The plugin directory name should not contain spaces and other special characters.
-   
-   
+
+
    **ii) TestPlugin.ctrl.php**
-   
-   Next step is to create a controller class file with the same name as plugin directory and with an extension **".ctrl.php"** The controller class file will extends the Seo Panel plugin class. 
-   
+
+   Next step is to create a controller class file with the same name as plugin directory and with an extension **".ctrl.php"** The controller class file will extends the Seo Panel plugin class.
+
    **Syntax:**
-   
+
    .. code-block:: php
-   
+
 	<?php
 	class TestPlugin extends SeoPluginsController{
-	
+
 		function index() {
 			$this->set('sectionHead', "Test Plugin Index Section");
 			$this->pluginRender('index');
 		}
-		
+
 	}
 	?>
 
-   
+
    **$this->set("sectionHead", "Test Plugin Index section")** - This function will set data  to view helpers and  in above code it will set the "Test Plugin Index Section" to "sectionHead" variable  and it can be accessed in template as "$sectionHead".
 
-   **$this->pluginRender('index')** - This function will  call template file to output the data processed in plugin controller functions. This code will display the template file "index.ctp" in the folder "views". In this file we can  access all values set from controller functions.
-   
+   **$this->pluginRender('index')** - This function will  call template file to output the data processed in plugin controller functions. This code will display the template file "index.ctp.php" in "themes/classic/views/" (or plugin-root "views/" for plugins using the older flat layout). In this file we can  access all values set from controller functions.
 
-   **iii) views**
 
-   Create a "views" folder to add all template files required by plugin to show the HTML output.
+   **iii) themes/classic/views**
 
-   **menu.ctp**
-   After creating a "views" folder next step is to create a "menu.ctp" file inside the folder "views". This file will display the left menu for a plugin and using that different features of plugin is accessed by user.
+   Create a "themes/classic/views" folder to add all template files required by plugin to show the HTML output.
+
+   **menu.ctp.php**
+   After creating the views folder, next step is to create a "menu.ctp.php" file inside it. This file will display the left menu for a plugin and using that different features of plugin is accessed by user.
 
    **Syntax:**
 
@@ -142,7 +143,7 @@ If you are creating a plugin Named **Test Plugin**, Then plugin file structure s
 
    **pluginMenu('action=settings'), pluginMenu('action=index')** - This function will create an ajax function for "onClick" event and while click on this menu link it will call "settings" and "index" functions of "TestPlugin.ctrl.php" respectively.
 
-   All templates files are created inside " views" folder with ".ctp.php" extension.    
+   All template files are created inside the "themes/classic/views" folder with ".ctp.php" extension.
    
    
    Sample **"index.ctp.php"**
@@ -252,8 +253,10 @@ If you are creating a plugin Named **Test Plugin**, Then plugin file structure s
    **website** - A link to a website where user can download plugin.
 
    Once you are familiar with these files and functions, it really easy to create plugins for seo Panel.
-   
-   
+
+.. note::
+   The structure above is what the official bundled template (``plugins/TestPlugin``) actually ships with today - templates live under ``themes/classic/views/``, not directly under a plugin-root ``views/`` folder as earlier revisions of this guide showed. SEO Panel auto-detects which layout your plugin uses (``getPluginViewPath()`` in ``controllers/seoplugins.ctrl.php``): if a ``themes/`` folder exists at all, it looks for ``themes/<active-theme>/views/``, falling back to ``themes/classic/views/`` if your plugin doesn't ship a folder for the currently-active theme (so the many bundled plugins that only provide ``themes/classic`` still render correctly under Business or Simple); if there's no ``themes/`` folder at all, it falls back to a plain ``views/`` directly under the plugin root - a handful of older bundled plugins (e.g. Meta Tag Generator) still use that simpler layout, and it's still fully supported, just without per-theme customization.
+
 ~~~~~~~~~~~~~~~~~~~~~~~
 Common Plugin Functions
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -366,11 +369,11 @@ The absolute path to plugin directory
 2) PLUGIN_VIEWPATH
 ------------------
 
-The absolute path to plugin  views folder
+The absolute path to the plugin's active views folder - resolved automatically to ``themes/<active-theme>/views`` (or ``themes/classic/views`` if the plugin has no folder for the active theme) when the plugin has a ``themes/`` directory, or to a plain ``views`` folder otherwise.
 
-**Eg**:: 
+**Eg**::
 
-   /opt/lampp/htdocs/seopanel/plugins/TestPlugin/views
+   /opt/lampp/htdocs/seopanel/plugins/TestPlugin/themes/classic/views
 
 ------------
 3) PLUGIN_ID
