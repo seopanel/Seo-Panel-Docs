@@ -82,6 +82,11 @@ To create a new blog:
 
 11. Click **Proceed** to save
 
+Once saved and active, the blog immediately takes over the page it's set to replace - set **Replace Page** to **Home** and the next visit to your Seo Panel install's public home page shows your blog's content instead of the default landing page, no core files touched:
+
+.. image:: ../_static/sp_customizer_public_home.png
+   :alt: A custom public home page built entirely from a Customizer blog post replacing the default Seo Panel landing page
+
 **Blog Actions**
 
 Each blog in the list supports the following actions:
